@@ -1,6 +1,6 @@
 {
   "schema_version": "benchmark-pages-v1",
-  "generated_at": "2026-12-08T13:00:58Z",
+  "generated_at": "2026-12-08T15:38:50Z",
   "environment": "production",
   "protocol": "xiaozhi",
   "metric_defs": [
@@ -167,45 +167,45 @@
   },
   "releases": [
     {
-      "version": "v0.11.99",
-      "date": "2026-11-19",
-      "build": "20261118150602",
-      "issue_number": 3334,
-      "issue_url": "https://github.com/qbox/xrobotd/issues/3334",
+      "version": "v0.11.100",
+      "date": "2026-11-30",
+      "build": "20261123103432",
+      "issue_number": 3364,
+      "issue_url": "https://github.com/qbox/xrobotd/issues/3364",
       "boundary_note": "",
       "batch": {
-        "batch_id": "80857c5a-e130-5c78-86d1-dd113e6880b1",
-        "status": "succeeded",
+        "batch_id": "efecba0a-3389-5b15-9869-9909574c8c9d",
+        "status": "partial",
         "definition_id": "linxd-release-xiaozhi",
         "definition_version": 1,
-        "measurement_version": "measurement-v1",
+        "measurement_version": "measurement-v2",
         "boundary_note": "",
-        "report_url": "https://e-bench.8-136-149-131.sslip.io/benchmarks/80857c5a-e130-5c78-86d1-dd113e6880b1/report",
+        "report_url": "https://e-bench.qiniu.io/benchmarks/efecba0a-3389-5b15-9869-9909574c8c9d/report",
         "models": {},
         "metrics": {
           "linxd_ws": {
             "connect_ms": {
-              "val": 150,
+              "val": 99,
               "n": 3,
               "status": "ok"
             },
             "text_audio_ms": {
-              "val": 802,
+              "val": 869,
               "n": 3,
               "status": "ok"
             },
             "e2e_ms": {
-              "val": 1473,
+              "val": 1248,
               "n": 3,
               "status": "ok"
             },
             "ttfa_ms": {
-              "val": 887,
+              "val": 658,
               "n": 3,
               "status": "ok"
             },
             "barge_confirm_ms": {
-              "val": 500,
+              "val": 456,
               "n": 3,
               "status": "ok"
             },
@@ -215,169 +215,167 @@
               "status": "ok"
             },
             "pause_takeover": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
+              "val": 0,
+              "n": 3,
+              "status": "ok"
             },
             "bc_false_stop": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
+              "val": 0,
+              "n": 3,
+              "status": "ok"
             },
             "bg_speech_fi": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
+              "val": 100,
+              "n": 3,
+              "status": "ok"
             },
             "bg_speech_fr": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
+              "val": 60,
+              "n": 5,
+              "status": "ok"
             },
             "bg_noise_fi": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
+              "val": 0,
+              "n": 3,
+              "status": "ok"
             },
             "bg_noise_fr": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
+              "val": 0,
+              "n": 6,
+              "status": "ok"
             }
           },
           "xzme_mqtt": {
             "connect_ms": {
-              "val": 189,
+              "val": 301,
               "n": 3,
               "status": "ok"
             },
             "text_audio_ms": {
-              "val": 1489,
+              "val": 695,
               "n": 3,
               "status": "ok"
             },
             "e2e_ms": {
-              "val": 3063,
+              "val": 1015,
               "n": 3,
               "status": "ok"
             },
             "ttfa_ms": {
-              "val": 2501,
+              "val": 429,
               "n": 3,
               "status": "ok"
             },
             "barge_confirm_ms": {
-              "val": null,
-              "n": 0,
-              "status": "missing"
+              "val": 518,
+              "n": 3,
+              "status": "ok"
             },
             "barge_success": {
-              "val": null,
-              "n": 0,
-              "status": "unsupported",
-              "reason": "协议未提供所需证据"
+              "val": 100,
+              "n": 3,
+              "status": "ok"
             },
             "pause_takeover": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
+              "val": 0,
+              "n": 3,
+              "status": "ok"
             },
             "bc_false_stop": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
+              "val": 100,
+              "n": 3,
+              "status": "ok"
             },
             "bg_speech_fi": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
+              "val": 100,
+              "n": 3,
+              "status": "ok"
             },
             "bg_speech_fr": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
+              "val": 50,
+              "n": 6,
+              "status": "ok"
             },
             "bg_noise_fi": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
+              "val": 0,
+              "n": 3,
+              "status": "ok"
             },
             "bg_noise_fr": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
+              "val": 0,
+              "n": 6,
+              "status": "ok"
             }
           },
           "xzme_ws": {
             "connect_ms": {
-              "val": 154,
+              "val": 207,
               "n": 3,
               "status": "ok"
             },
             "text_audio_ms": {
-              "val": 2496,
+              "val": 500,
               "n": 3,
               "status": "ok"
             },
             "e2e_ms": {
-              "val": 2445,
+              "val": 1333,
               "n": 3,
               "status": "ok"
             },
             "ttfa_ms": {
-              "val": 1815,
+              "val": 740,
               "n": 3,
               "status": "ok"
             },
             "barge_confirm_ms": {
-              "val": null,
-              "n": 0,
-              "status": "missing"
+              "val": 526,
+              "n": 3,
+              "status": "ok"
             },
             "barge_success": {
-              "val": null,
-              "n": 0,
-              "status": "unsupported",
-              "reason": "协议未提供所需证据"
+              "val": 100,
+              "n": 3,
+              "status": "ok"
             },
             "pause_takeover": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
+              "val": 0,
+              "n": 3,
+              "status": "ok"
             },
             "bc_false_stop": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
+              "val": 100,
+              "n": 3,
+              "status": "ok"
             },
             "bg_speech_fi": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
+              "val": 100,
+              "n": 3,
+              "status": "ok"
             },
             "bg_speech_fr": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
+              "val": 50,
+              "n": 6,
+              "status": "ok"
             },
             "bg_noise_fi": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
+              "val": 0,
+              "n": 3,
+              "status": "ok"
             },
             "bg_noise_fr": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
+              "val": 0,
+              "n": 6,
+              "status": "ok"
             }
           }
         },
         "conclusions": [
           {
             "part": "vendor",
-            "kind": "similar",
+            "kind": "lead",
             "scene": "all",
-            "text": "灵矽 WS 和小智官方 WS 总体可用率均为 100%。"
+            "text": "小智官方 WS 比灵矽 WS 总体可用率更高（约 3 个百分点）。"
           },
           {
             "part": "vendor",
@@ -389,19 +387,25 @@
             "part": "vendor",
             "kind": "lead",
             "scene": "text",
-            "text": "灵矽 WS 比小智官方 WS 文本回复延迟更低（约 1.7 秒），小智官方 MQTT 比 WS 文本回复延迟更低（约 1.0 秒）。"
+            "text": "小智官方 WS 比灵矽 WS 文本回复延迟更低（约 0.4 秒），小智官方 WS 比 MQTT 文本回复延迟更低（约 0.2 秒）。"
           },
           {
             "part": "vendor",
             "kind": "lead",
             "scene": "shift",
-            "text": "灵矽 WS 比小智官方 WS 接话更快（约 1.0 秒），小智官方 WS 比 MQTT 接话更快（约 0.6 秒）。"
+            "text": "灵矽 WS 和小智官方 WS 接话无显著差异，小智官方 MQTT 比 WS 接话更快（约 0.3 秒）。"
           },
           {
-            "part": "pending",
-            "kind": "pending",
+            "part": "vendor",
+            "kind": "similar",
             "scene": "barge",
-            "text": "小智官方 MQTT 与 WS 的插话打断不可评估，协议未提供所需证据。"
+            "text": "灵矽 WS 和小智官方 WS 打断延迟无显著差异。"
+          },
+          {
+            "part": "vendor",
+            "kind": "lead",
+            "scene": "backchannel",
+            "text": "灵矽 WS 的误停止率不到小智官方 WS 的一半。"
           }
         ]
       }
@@ -415,517 +419,161 @@
       "boundary_note": "",
       "batch": {
         "batch_id": "19a738b0-ded9-58a5-9a9f-724517ffaa4c",
-        "status": "partial",
+        "status": "succeeded",
         "definition_id": "linxd-release-xiaozhi",
         "definition_version": 1,
-        "measurement_version": "measurement-v1",
+        "measurement_version": "measurement-v2",
         "boundary_note": "",
-        "report_url": "https://e-bench.8-136-149-131.sslip.io/benchmarks/19a738b0-ded9-58a5-9a9f-724517ffaa4c/report",
+        "report_url": "https://e-bench.qiniu.io/benchmarks/19a738b0-ded9-58a5-9a9f-724517ffaa4c/report",
         "models": {},
         "metrics": {
           "linxd_ws": {
             "connect_ms": {
-              "val": 147,
+              "val": 105,
               "n": 3,
               "status": "ok"
             },
             "text_audio_ms": {
-              "val": 820,
-              "n": 2,
-              "status": "ok"
-            },
-            "e2e_ms": {
-              "val": 2097,
-              "n": 2,
-              "status": "ok"
-            },
-            "ttfa_ms": {
-              "val": 1454,
-              "n": 2,
-              "status": "ok"
-            },
-            "barge_confirm_ms": {
-              "val": 490,
-              "n": 2,
-              "status": "ok"
-            },
-            "barge_success": {
-              "val": 100,
-              "n": 2,
-              "status": "ok"
-            },
-            "pause_takeover": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
-            },
-            "bc_false_stop": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
-            },
-            "bg_speech_fi": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
-            },
-            "bg_speech_fr": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
-            },
-            "bg_noise_fi": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
-            },
-            "bg_noise_fr": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
-            }
-          },
-          "xzme_mqtt": {
-            "connect_ms": {
-              "val": 182,
-              "n": 3,
-              "status": "ok"
-            },
-            "text_audio_ms": {
-              "val": 741,
+              "val": 671,
               "n": 3,
               "status": "ok"
             },
             "e2e_ms": {
-              "val": 1374,
-              "n": 2,
-              "status": "ok"
-            },
-            "ttfa_ms": {
-              "val": 830,
-              "n": 2,
-              "status": "ok"
-            },
-            "barge_confirm_ms": {
-              "val": null,
-              "n": 0,
-              "status": "missing"
-            },
-            "barge_success": {
-              "val": null,
-              "n": 0,
-              "status": "unsupported",
-              "reason": "协议未提供所需证据"
-            },
-            "pause_takeover": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
-            },
-            "bc_false_stop": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
-            },
-            "bg_speech_fi": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
-            },
-            "bg_speech_fr": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
-            },
-            "bg_noise_fi": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
-            },
-            "bg_noise_fr": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
-            }
-          },
-          "xzme_ws": {
-            "connect_ms": {
-              "val": 158,
-              "n": 3,
-              "status": "ok"
-            },
-            "text_audio_ms": {
-              "val": 815,
-              "n": 3,
-              "status": "ok"
-            },
-            "e2e_ms": {
-              "val": 1226,
+              "val": 1311,
               "n": 3,
               "status": "ok"
             },
             "ttfa_ms": {
-              "val": 678,
-              "n": 3,
-              "status": "ok"
-            },
-            "barge_confirm_ms": {
-              "val": null,
-              "n": 0,
-              "status": "missing"
-            },
-            "barge_success": {
-              "val": null,
-              "n": 0,
-              "status": "unsupported",
-              "reason": "协议未提供所需证据"
-            },
-            "pause_takeover": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
-            },
-            "bc_false_stop": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
-            },
-            "bg_speech_fi": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
-            },
-            "bg_speech_fr": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
-            },
-            "bg_noise_fi": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
-            },
-            "bg_noise_fr": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
-            }
-          }
-        },
-        "conclusions": [
-          {
-            "part": "vendor",
-            "kind": "lead",
-            "scene": "all",
-            "text": "小智官方 WS 比灵矽 WS 总体可用率更高（约 25 个百分点）。"
-          },
-          {
-            "part": "vendor",
-            "kind": "similar",
-            "scene": "connect",
-            "text": "灵矽 WS 和小智官方 WS 连接耗时无显著差异。"
-          },
-          {
-            "part": "vendor",
-            "kind": "similar",
-            "scene": "text",
-            "text": "灵矽 WS 和小智官方 WS 文本回复延迟无显著差异。"
-          },
-          {
-            "part": "vendor",
-            "kind": "lead",
-            "scene": "shift",
-            "text": "小智官方 WS 比灵矽 WS 接话更快（约 0.9 秒），小智官方 WS 比 MQTT 接话更快（约 0.1 秒）。"
-          },
-          {
-            "part": "pending",
-            "kind": "pending",
-            "scene": "barge",
-            "text": "小智官方 MQTT 与 WS 的插话打断不可评估，协议未提供所需证据。"
-          }
-        ]
-      }
-    },
-    {
-      "version": "v0.12.1",
-      "date": "2026-12-02",
-      "build": "20261202140130",
-      "issue_number": 3422,
-      "issue_url": "https://github.com/qbox/xrobotd/issues/3422",
-      "boundary_note": "",
-      "batch": {
-        "batch_id": "38d8fad7-6ff6-5b42-958a-1d4dbb3a8d32",
-        "status": "partial",
-        "definition_id": "linxd-release-xiaozhi",
-        "definition_version": 1,
-        "measurement_version": "measurement-v1",
-        "boundary_note": "",
-        "report_url": "https://e-bench.8-136-149-131.sslip.io/benchmarks/38d8fad7-6ff6-5b42-958a-1d4dbb3a8d32/report",
-        "models": {},
-        "metrics": {
-          "linxd_ws": {
-            "connect_ms": {
-              "val": 148,
-              "n": 3,
-              "status": "ok"
-            },
-            "text_audio_ms": {
-              "val": 721,
-              "n": 2,
-              "status": "ok"
-            },
-            "e2e_ms": {
-              "val": 1471,
-              "n": 3,
-              "status": "ok"
-            },
-            "ttfa_ms": {
-              "val": 867,
+              "val": 733,
               "n": 3,
               "status": "ok"
             },
             "barge_confirm_ms": {
               "val": 460,
-              "n": 3,
+              "n": 2,
               "status": "ok"
             },
             "barge_success": {
-              "val": 100,
+              "val": 66.7,
               "n": 3,
               "status": "ok"
             },
             "pause_takeover": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
+              "val": 0,
+              "n": 3,
+              "status": "ok"
             },
             "bc_false_stop": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
+              "val": 0,
+              "n": 3,
+              "status": "ok"
             },
             "bg_speech_fi": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
+              "val": 100,
+              "n": 3,
+              "status": "ok"
             },
             "bg_speech_fr": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
+              "val": 50,
+              "n": 6,
+              "status": "ok"
             },
             "bg_noise_fi": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
+              "val": 0,
+              "n": 3,
+              "status": "ok"
             },
             "bg_noise_fr": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
+              "val": 0,
+              "n": 6,
+              "status": "ok"
             }
           },
           "xzme_mqtt": {
             "connect_ms": {
-              "val": 168,
+              "val": 326,
               "n": 3,
               "status": "ok"
             },
             "text_audio_ms": {
-              "val": 783,
+              "val": 609,
               "n": 3,
               "status": "ok"
             },
             "e2e_ms": {
-              "val": 1219,
+              "val": 1013,
               "n": 3,
               "status": "ok"
             },
             "ttfa_ms": {
-              "val": 677,
+              "val": 415,
               "n": 3,
               "status": "ok"
             },
             "barge_confirm_ms": {
-              "val": null,
-              "n": 0,
-              "status": "missing"
+              "val": 522,
+              "n": 3,
+              "status": "ok"
             },
             "barge_success": {
-              "val": null,
-              "n": 0,
-              "status": "unsupported",
-              "reason": "协议未提供所需证据"
+              "val": 100,
+              "n": 3,
+              "status": "ok"
             },
             "pause_takeover": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
+              "val": 0,
+              "n": 3,
+              "status": "ok"
             },
             "bc_false_stop": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
+              "val": 100,
+              "n": 3,
+              "status": "ok"
             },
             "bg_speech_fi": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
+              "val": 100,
+              "n": 3,
+              "status": "ok"
             },
             "bg_speech_fr": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
+              "val": 50,
+              "n": 6,
+              "status": "ok"
             },
             "bg_noise_fi": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
+              "val": 0,
+              "n": 3,
+              "status": "ok"
             },
             "bg_noise_fr": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
+              "val": 0,
+              "n": 6,
+              "status": "ok"
             }
           },
           "xzme_ws": {
             "connect_ms": {
-              "val": 140,
+              "val": 211,
               "n": 3,
               "status": "ok"
             },
             "text_audio_ms": {
-              "val": 852,
+              "val": 537,
               "n": 3,
               "status": "ok"
             },
             "e2e_ms": {
-              "val": 1207,
+              "val": 1046,
               "n": 3,
               "status": "ok"
             },
             "ttfa_ms": {
-              "val": 657,
+              "val": 473,
               "n": 3,
               "status": "ok"
             },
             "barge_confirm_ms": {
-              "val": null,
-              "n": 0,
-              "status": "missing"
-            },
-            "barge_success": {
-              "val": null,
-              "n": 0,
-              "status": "unsupported",
-              "reason": "协议未提供所需证据"
-            },
-            "pause_takeover": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
-            },
-            "bc_false_stop": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
-            },
-            "bg_speech_fi": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
-            },
-            "bg_speech_fr": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
-            },
-            "bg_noise_fi": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
-            },
-            "bg_noise_fr": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
-            }
-          }
-        },
-        "conclusions": [
-          {
-            "part": "vendor",
-            "kind": "lead",
-            "scene": "all",
-            "text": "小智官方 WS 比灵矽 WS 总体可用率更高（约 8 个百分点）。"
-          },
-          {
-            "part": "vendor",
-            "kind": "similar",
-            "scene": "connect",
-            "text": "灵矽 WS 和小智官方 WS 连接耗时无显著差异。"
-          },
-          {
-            "part": "vendor",
-            "kind": "lead",
-            "scene": "text",
-            "text": "灵矽 WS 比小智官方 WS 文本回复延迟更低（约 0.1 秒）。"
-          },
-          {
-            "part": "vendor",
-            "kind": "lead",
-            "scene": "shift",
-            "text": "小智官方 WS 比灵矽 WS 接话更快（约 0.3 秒）。"
-          },
-          {
-            "part": "pending",
-            "kind": "pending",
-            "scene": "barge",
-            "text": "小智官方 MQTT 与 WS 的插话打断不可评估，协议未提供所需证据。"
-          }
-        ]
-      }
-    },
-    {
-      "version": "v0.12.2",
-      "date": "2026-12-03",
-      "build": "20261203161431",
-      "issue_number": 3430,
-      "issue_url": "https://github.com/qbox/xrobotd/issues/3430",
-      "boundary_note": "测量 v2",
-      "batch": {
-        "batch_id": "787ab64e-f3be-56e9-a57c-e4e1236c948d",
-        "status": "succeeded",
-        "definition_id": "linxd-release-xiaozhi",
-        "definition_version": 1,
-        "measurement_version": "measurement-v2",
-        "boundary_note": "测量 v2",
-        "report_url": "https://e-bench.8-136-149-131.sslip.io/benchmarks/787ab64e-f3be-56e9-a57c-e4e1236c948d/report",
-        "models": {},
-        "metrics": {
-          "linxd_ws": {
-            "connect_ms": {
-              "val": 143,
-              "n": 3,
-              "status": "ok"
-            },
-            "text_audio_ms": {
-              "val": 913,
-              "n": 3,
-              "status": "ok"
-            },
-            "e2e_ms": {
-              "val": 1337,
-              "n": 3,
-              "status": "ok"
-            },
-            "ttfa_ms": {
-              "val": 751,
-              "n": 3,
-              "status": "ok"
-            },
-            "barge_confirm_ms": {
-              "val": 476,
+              "val": 518,
               "n": 3,
               "status": "ok"
             },
@@ -935,158 +583,34 @@
               "status": "ok"
             },
             "pause_takeover": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
+              "val": 0,
+              "n": 3,
+              "status": "ok"
             },
             "bc_false_stop": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
-            },
-            "bg_speech_fi": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
-            },
-            "bg_speech_fr": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
-            },
-            "bg_noise_fi": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
-            },
-            "bg_noise_fr": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
-            }
-          },
-          "xzme_mqtt": {
-            "connect_ms": {
-              "val": 170,
-              "n": 3,
-              "status": "ok"
-            },
-            "text_audio_ms": {
-              "val": 977,
-              "n": 3,
-              "status": "ok"
-            },
-            "e2e_ms": {
-              "val": 1309,
-              "n": 3,
-              "status": "ok"
-            },
-            "ttfa_ms": {
-              "val": 743,
-              "n": 3,
-              "status": "ok"
-            },
-            "barge_confirm_ms": {
-              "val": 517,
-              "n": 3,
-              "status": "ok"
-            },
-            "barge_success": {
               "val": 100,
               "n": 3,
               "status": "ok"
             },
-            "pause_takeover": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
-            },
-            "bc_false_stop": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
-            },
             "bg_speech_fi": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
-            },
-            "bg_speech_fr": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
-            },
-            "bg_noise_fi": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
-            },
-            "bg_noise_fr": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
-            }
-          },
-          "xzme_ws": {
-            "connect_ms": {
-              "val": 151,
-              "n": 3,
-              "status": "ok"
-            },
-            "text_audio_ms": {
-              "val": 1095,
-              "n": 3,
-              "status": "ok"
-            },
-            "e2e_ms": {
-              "val": 1386,
-              "n": 3,
-              "status": "ok"
-            },
-            "ttfa_ms": {
-              "val": 841,
-              "n": 3,
-              "status": "ok"
-            },
-            "barge_confirm_ms": {
-              "val": 498,
-              "n": 3,
-              "status": "ok"
-            },
-            "barge_success": {
               "val": 100,
               "n": 3,
               "status": "ok"
             },
-            "pause_takeover": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
-            },
-            "bc_false_stop": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
-            },
-            "bg_speech_fi": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
-            },
             "bg_speech_fr": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
+              "val": 50,
+              "n": 6,
+              "status": "ok"
             },
             "bg_noise_fi": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
+              "val": 0,
+              "n": 3,
+              "status": "ok"
             },
             "bg_noise_fr": {
-              "val": null,
-              "n": 0,
-              "status": "skipped"
+              "val": 0,
+              "n": 6,
+              "status": "ok"
             }
           }
         },
@@ -1107,19 +631,25 @@
             "part": "vendor",
             "kind": "lead",
             "scene": "text",
-            "text": "灵矽 WS 比小智官方 WS 文本回复延迟更低（约 0.2 秒），小智官方 MQTT 比 WS 文本回复延迟更低（约 0.1 秒）。"
+            "text": "小智官方 WS 比灵矽 WS 文本回复延迟更低（约 0.1 秒）。"
           },
           {
             "part": "vendor",
-            "kind": "similar",
+            "kind": "lead",
             "scene": "shift",
-            "text": "灵矽 WS 和小智官方 WS 接话无显著差异。"
+            "text": "小智官方 WS 比灵矽 WS 接话更快（约 0.3 秒）。"
           },
           {
             "part": "vendor",
-            "kind": "similar",
+            "kind": "lead",
             "scene": "barge",
-            "text": "灵矽 WS 和小智官方 WS 打断延迟无显著差异。"
+            "text": "灵矽 WS 和小智官方 WS 打断延迟无显著差异；小智官方 WS 比灵矽 WS 打断成功率更高（约 33 个百分点）。"
+          },
+          {
+            "part": "vendor",
+            "kind": "lead",
+            "scene": "backchannel",
+            "text": "灵矽 WS 的误停止率不到小智官方 WS 的一半。"
           }
         ]
       }

@@ -1,6 +1,6 @@
 {
   "schema_version": "benchmark-pages-v1",
-  "generated_at": "2026-12-08T13:00:58Z",
+  "generated_at": "2026-12-08T15:38:50Z",
   "environment": "production",
   "protocol": "realtime",
   "metric_defs": [
@@ -183,403 +183,6 @@
   },
   "releases": [
     {
-      "version": "v0.11.99",
-      "date": "2026-11-19",
-      "build": "20261118150602",
-      "issue_number": 3334,
-      "issue_url": "https://github.com/qbox/xrobotd/issues/3334",
-      "boundary_note": "",
-      "batch": {
-        "batch_id": "a5d3b75a-5616-50e6-bc56-18b456e29cee",
-        "status": "succeeded",
-        "definition_id": "linxd-release-realtime",
-        "definition_version": 1,
-        "measurement_version": "measurement-v1",
-        "boundary_note": "",
-        "report_url": "https://e-bench.8-136-149-131.sslip.io/benchmarks/a5d3b75a-5616-50e6-bc56-18b456e29cee/report",
-        "models": {
-          "linxd_rtc": "linx-qwen-flash-realtime",
-          "linxd_ws": "linx-qwen-flash-realtime",
-          "qwen_rtc": "qwen3.5-omni-flash-realtime",
-          "qwen_ws": "qwen3.5-omni-flash-realtime",
-          "doubao_ws": "doubao-seeduplex-3.0"
-        },
-        "metrics": {
-          "linxd_rtc": {
-            "connect_ms": {
-              "val": 279,
-              "n": 3,
-              "status": "ok"
-            },
-            "ttft_ms": {
-              "val": 222,
-              "n": 3,
-              "status": "ok"
-            },
-            "e2e_ms": {
-              "val": 1628,
-              "n": 3,
-              "status": "ok"
-            },
-            "ttfa_ms": {
-              "val": 792,
-              "n": 3,
-              "status": "ok"
-            },
-            "barge_confirm_ms": {
-              "val": 184,
-              "n": 3,
-              "status": "ok"
-            },
-            "barge_success": {
-              "val": 100,
-              "n": 3,
-              "status": "ok"
-            },
-            "pause_takeover": {
-              "val": 0,
-              "n": 3,
-              "status": "ok"
-            },
-            "bc_false_stop": {
-              "val": 100,
-              "n": 3,
-              "status": "ok"
-            },
-            "bg_speech_fi": {
-              "val": 100,
-              "n": 3,
-              "status": "ok"
-            },
-            "bg_speech_fr": {
-              "val": 0,
-              "n": 6,
-              "status": "ok"
-            },
-            "bg_noise_fi": {
-              "val": 0,
-              "n": 3,
-              "status": "ok"
-            },
-            "bg_noise_fr": {
-              "val": 0,
-              "n": 6,
-              "status": "ok"
-            }
-          },
-          "linxd_ws": {
-            "connect_ms": {
-              "val": 158,
-              "n": 3,
-              "status": "ok"
-            },
-            "ttft_ms": {
-              "val": 284,
-              "n": 3,
-              "status": "ok"
-            },
-            "e2e_ms": {
-              "val": 1540,
-              "n": 3,
-              "status": "ok"
-            },
-            "ttfa_ms": {
-              "val": 821,
-              "n": 3,
-              "status": "ok"
-            },
-            "barge_confirm_ms": {
-              "val": 117,
-              "n": 3,
-              "status": "ok"
-            },
-            "barge_success": {
-              "val": 100,
-              "n": 3,
-              "status": "ok"
-            },
-            "pause_takeover": {
-              "val": 0,
-              "n": 3,
-              "status": "ok"
-            },
-            "bc_false_stop": {
-              "val": 100,
-              "n": 3,
-              "status": "ok"
-            },
-            "bg_speech_fi": {
-              "val": 100,
-              "n": 3,
-              "status": "ok"
-            },
-            "bg_speech_fr": {
-              "val": 0,
-              "n": 6,
-              "status": "ok"
-            },
-            "bg_noise_fi": {
-              "val": 0,
-              "n": 3,
-              "status": "ok"
-            },
-            "bg_noise_fr": {
-              "val": 0,
-              "n": 6,
-              "status": "ok"
-            }
-          },
-          "qwen_rtc": {
-            "connect_ms": {
-              "val": 331,
-              "n": 3,
-              "status": "ok"
-            },
-            "ttft_ms": {
-              "val": 288,
-              "n": 3,
-              "status": "ok"
-            },
-            "e2e_ms": {
-              "val": 1359,
-              "n": 3,
-              "status": "ok"
-            },
-            "ttfa_ms": {
-              "val": 472,
-              "n": 3,
-              "status": "ok"
-            },
-            "barge_confirm_ms": {
-              "val": 800,
-              "n": 3,
-              "status": "ok"
-            },
-            "barge_success": {
-              "val": 100,
-              "n": 3,
-              "status": "ok"
-            },
-            "pause_takeover": {
-              "val": 0,
-              "n": 3,
-              "status": "ok"
-            },
-            "bc_false_stop": {
-              "val": 0,
-              "n": 3,
-              "status": "ok"
-            },
-            "bg_speech_fi": {
-              "val": 66.7,
-              "n": 3,
-              "status": "ok"
-            },
-            "bg_speech_fr": {
-              "val": 0,
-              "n": 6,
-              "status": "ok"
-            },
-            "bg_noise_fi": {
-              "val": 0,
-              "n": 3,
-              "status": "ok"
-            },
-            "bg_noise_fr": {
-              "val": 0,
-              "n": 6,
-              "status": "ok"
-            }
-          },
-          "qwen_ws": {
-            "connect_ms": {
-              "val": 106,
-              "n": 3,
-              "status": "ok"
-            },
-            "ttft_ms": {
-              "val": 232,
-              "n": 3,
-              "status": "ok"
-            },
-            "e2e_ms": {
-              "val": 922,
-              "n": 3,
-              "status": "ok"
-            },
-            "ttfa_ms": {
-              "val": 382,
-              "n": 3,
-              "status": "ok"
-            },
-            "barge_confirm_ms": {
-              "val": 268,
-              "n": 3,
-              "status": "ok"
-            },
-            "barge_success": {
-              "val": 100,
-              "n": 3,
-              "status": "ok"
-            },
-            "pause_takeover": {
-              "val": 0,
-              "n": 3,
-              "status": "ok"
-            },
-            "bc_false_stop": {
-              "val": 100,
-              "n": 3,
-              "status": "ok"
-            },
-            "bg_speech_fi": {
-              "val": 66.7,
-              "n": 3,
-              "status": "ok"
-            },
-            "bg_speech_fr": {
-              "val": 0,
-              "n": 6,
-              "status": "ok"
-            },
-            "bg_noise_fi": {
-              "val": 0,
-              "n": 3,
-              "status": "ok"
-            },
-            "bg_noise_fr": {
-              "val": 0,
-              "n": 6,
-              "status": "ok"
-            }
-          },
-          "doubao_ws": {
-            "connect_ms": {
-              "val": 145,
-              "n": 3,
-              "status": "ok"
-            },
-            "ttft_ms": {
-              "val": null,
-              "n": 0,
-              "status": "unsupported",
-              "reason": "能力不支持"
-            },
-            "e2e_ms": {
-              "val": 1455,
-              "n": 3,
-              "status": "ok"
-            },
-            "ttfa_ms": {
-              "val": 590,
-              "n": 3,
-              "status": "ok"
-            },
-            "barge_confirm_ms": {
-              "val": null,
-              "n": 0,
-              "status": "missing"
-            },
-            "barge_success": {
-              "val": null,
-              "n": 0,
-              "status": "unsupported",
-              "reason": "协议未提供所需证据"
-            },
-            "pause_takeover": {
-              "val": 0,
-              "n": 3,
-              "status": "ok"
-            },
-            "bc_false_stop": {
-              "val": null,
-              "n": 0,
-              "status": "unsupported",
-              "reason": "协议未提供所需证据"
-            },
-            "bg_speech_fi": {
-              "val": null,
-              "n": 0,
-              "status": "unsupported",
-              "reason": "协议未提供所需证据"
-            },
-            "bg_speech_fr": {
-              "val": 0,
-              "n": 6,
-              "status": "ok"
-            },
-            "bg_noise_fi": {
-              "val": null,
-              "n": 0,
-              "status": "unsupported",
-              "reason": "协议未提供所需证据"
-            },
-            "bg_noise_fr": {
-              "val": 0,
-              "n": 6,
-              "status": "ok"
-            }
-          }
-        },
-        "conclusions": [
-          {
-            "part": "vendor",
-            "kind": "similar",
-            "scene": "all",
-            "text": "灵矽、千问和豆包总体可用率均为 100%。"
-          },
-          {
-            "part": "vendor",
-            "kind": "lead",
-            "scene": "connect",
-            "text": "灵矽和千问连接耗时无显著差异，千问 WS 比 RTC 连接更快（约 0.2 秒）。"
-          },
-          {
-            "part": "vendor",
-            "kind": "similar",
-            "scene": "text",
-            "text": "灵矽和千问文本回复延迟无显著差异。"
-          },
-          {
-            "part": "vendor",
-            "kind": "lead",
-            "scene": "shift",
-            "text": "千问 RTC 比灵矽 RTC 接话更快（约 0.3 秒），千问 WS 比豆包 WS 接话更快（约 0.5 秒），千问 WS 比 RTC 接话更快（约 0.4 秒）。"
-          },
-          {
-            "part": "vendor",
-            "kind": "lead",
-            "scene": "barge",
-            "text": "灵矽比千问打断延迟更低（RTC 约 0.6 秒，WS 约 0.2 秒），千问 WS 比 RTC 打断延迟更低（约 0.5 秒）。"
-          },
-          {
-            "part": "vendor",
-            "kind": "lead",
-            "scene": "backchannel",
-            "text": "千问 RTC 的误停止率不到灵矽 RTC 的一半。"
-          },
-          {
-            "part": "vendor",
-            "kind": "lead",
-            "scene": "background_speech",
-            "text": "千问比灵矽更少被背景人声打断（RTC 约 33 个百分点，WS 约 33 个百分点）。"
-          },
-          {
-            "part": "pending",
-            "kind": "pending",
-            "scene": "text",
-            "text": "豆包 WS 不支持文本场景，不参与文本时延比较。"
-          },
-          {
-            "part": "pending",
-            "kind": "pending",
-            "scene": "barge",
-            "text": "豆包 WS 的插话打断不可评估，协议未提供所需证据。"
-          }
-        ]
-      }
-    },
-    {
       "version": "v0.11.100",
       "date": "2026-11-30",
       "build": "20261123103432",
@@ -588,12 +191,12 @@
       "boundary_note": "",
       "batch": {
         "batch_id": "26225142-3963-5ae7-9cfe-82a3322307ad",
-        "status": "succeeded",
+        "status": "partial",
         "definition_id": "linxd-release-realtime",
         "definition_version": 1,
-        "measurement_version": "measurement-v1",
+        "measurement_version": "measurement-v2",
         "boundary_note": "",
-        "report_url": "https://e-bench.8-136-149-131.sslip.io/benchmarks/26225142-3963-5ae7-9cfe-82a3322307ad/report",
+        "report_url": "https://e-bench.qiniu.io/benchmarks/26225142-3963-5ae7-9cfe-82a3322307ad/report",
         "models": {
           "linxd_rtc": "linx-qwen-flash-realtime",
           "linxd_ws": "linx-qwen-flash-realtime",
@@ -604,27 +207,27 @@
         "metrics": {
           "linxd_rtc": {
             "connect_ms": {
-              "val": 278,
+              "val": 337,
               "n": 3,
               "status": "ok"
             },
             "ttft_ms": {
-              "val": 293,
+              "val": 252,
               "n": 3,
               "status": "ok"
             },
             "e2e_ms": {
-              "val": 1650,
+              "val": 2122,
               "n": 3,
               "status": "ok"
             },
             "ttfa_ms": {
-              "val": 811,
+              "val": 1287,
               "n": 3,
               "status": "ok"
             },
             "barge_confirm_ms": {
-              "val": 181,
+              "val": 168,
               "n": 3,
               "status": "ok"
             },
@@ -635,7 +238,7 @@
             },
             "pause_takeover": {
               "val": 0,
-              "n": 3,
+              "n": 2,
               "status": "ok"
             },
             "bc_false_stop": {
@@ -649,7 +252,7 @@
               "status": "ok"
             },
             "bg_speech_fr": {
-              "val": 0,
+              "val": 16.7,
               "n": 6,
               "status": "ok"
             },
@@ -666,27 +269,27 @@
           },
           "linxd_ws": {
             "connect_ms": {
-              "val": 143,
+              "val": 133,
               "n": 3,
               "status": "ok"
             },
             "ttft_ms": {
-              "val": 405,
+              "val": 360,
               "n": 3,
               "status": "ok"
             },
             "e2e_ms": {
-              "val": 1596,
+              "val": 2529,
               "n": 3,
               "status": "ok"
             },
             "ttfa_ms": {
-              "val": 875,
+              "val": 1823,
               "n": 3,
               "status": "ok"
             },
             "barge_confirm_ms": {
-              "val": 118,
+              "val": 96,
               "n": 3,
               "status": "ok"
             },
@@ -728,27 +331,27 @@
           },
           "qwen_rtc": {
             "connect_ms": {
-              "val": 338,
+              "val": 337,
               "n": 3,
               "status": "ok"
             },
             "ttft_ms": {
-              "val": 255,
+              "val": 218,
               "n": 3,
               "status": "ok"
             },
             "e2e_ms": {
-              "val": 1353,
+              "val": 1311,
               "n": 3,
               "status": "ok"
             },
             "ttfa_ms": {
-              "val": 468,
+              "val": 465,
               "n": 3,
               "status": "ok"
             },
             "barge_confirm_ms": {
-              "val": 832,
+              "val": 713,
               "n": 3,
               "status": "ok"
             },
@@ -790,27 +393,27 @@
           },
           "qwen_ws": {
             "connect_ms": {
-              "val": 93,
+              "val": 75,
               "n": 3,
               "status": "ok"
             },
             "ttft_ms": {
-              "val": 231,
+              "val": 211,
               "n": 3,
               "status": "ok"
             },
             "e2e_ms": {
-              "val": 927,
+              "val": 907,
               "n": 3,
               "status": "ok"
             },
             "ttfa_ms": {
-              "val": 377,
+              "val": 374,
               "n": 3,
               "status": "ok"
             },
             "barge_confirm_ms": {
-              "val": 269,
+              "val": 257,
               "n": 3,
               "status": "ok"
             },
@@ -852,7 +455,7 @@
           },
           "doubao_ws": {
             "connect_ms": {
-              "val": 154,
+              "val": 194,
               "n": 3,
               "status": "ok"
             },
@@ -863,25 +466,24 @@
               "reason": "能力不支持"
             },
             "e2e_ms": {
-              "val": 1580,
+              "val": 1217,
               "n": 3,
               "status": "ok"
             },
             "ttfa_ms": {
-              "val": 679,
+              "val": 433,
               "n": 3,
               "status": "ok"
             },
             "barge_confirm_ms": {
-              "val": null,
-              "n": 0,
-              "status": "missing"
+              "val": 1090,
+              "n": 3,
+              "status": "ok"
             },
             "barge_success": {
-              "val": null,
-              "n": 0,
-              "status": "unsupported",
-              "reason": "协议未提供所需证据"
+              "val": 100,
+              "n": 3,
+              "status": "ok"
             },
             "pause_takeover": {
               "val": 0,
@@ -889,16 +491,14 @@
               "status": "ok"
             },
             "bc_false_stop": {
-              "val": null,
-              "n": 0,
-              "status": "unsupported",
-              "reason": "协议未提供所需证据"
+              "val": 0,
+              "n": 3,
+              "status": "ok"
             },
             "bg_speech_fi": {
-              "val": null,
-              "n": 0,
-              "status": "unsupported",
-              "reason": "协议未提供所需证据"
+              "val": 0,
+              "n": 3,
+              "status": "ok"
             },
             "bg_speech_fr": {
               "val": 0,
@@ -906,10 +506,9 @@
               "status": "ok"
             },
             "bg_noise_fi": {
-              "val": null,
-              "n": 0,
-              "status": "unsupported",
-              "reason": "协议未提供所需证据"
+              "val": 0,
+              "n": 3,
+              "status": "ok"
             },
             "bg_noise_fr": {
               "val": 0,
@@ -921,57 +520,51 @@
         "conclusions": [
           {
             "part": "vendor",
-            "kind": "similar",
+            "kind": "lead",
             "scene": "all",
-            "text": "灵矽、千问和豆包总体可用率均为 100%。"
+            "text": "千问 RTC 比灵矽 RTC 总体可用率更高（约 3 个百分点），豆包 WS、灵矽 WS 和千问 WS 总体可用率均为 100%。"
           },
           {
             "part": "vendor",
             "kind": "lead",
             "scene": "connect",
-            "text": "灵矽和千问连接耗时无显著差异，千问 WS 比 RTC 连接更快（约 0.2 秒）。"
+            "text": "灵矽和千问连接耗时无显著差异，灵矽 WS 比 RTC 连接更快（约 0.2 秒），千问 WS 比 RTC 连接更快（约 0.3 秒）。"
           },
           {
             "part": "vendor",
             "kind": "lead",
             "scene": "text",
-            "text": "千问 WS 比灵矽 WS 文本回复延迟更低（约 0.2 秒），灵矽 RTC 和千问 RTC 文本回复延迟无显著差异，灵矽 RTC 比 WS 文本回复延迟更低（约 0.1 秒）。"
+            "text": "千问 WS 比灵矽 WS 文本回复延迟更低（约 0.1 秒），灵矽 RTC 和千问 RTC 文本回复延迟无显著差异，灵矽 RTC 比 WS 文本回复延迟更低（约 0.1 秒）。"
           },
           {
             "part": "vendor",
             "kind": "lead",
             "scene": "shift",
-            "text": "千问 RTC 比灵矽 RTC 接话更快（约 0.3 秒），千问 WS 比豆包 WS 接话更快（约 0.7 秒），千问 WS 比 RTC 接话更快（约 0.4 秒）。"
+            "text": "千问 RTC 比灵矽 RTC 接话更快（约 0.8 秒），千问 WS 比豆包 WS 接话更快（约 0.3 秒），灵矽 RTC 比 WS 接话更快（约 0.4 秒），千问 WS 比 RTC 接话更快（约 0.4 秒）。"
           },
           {
             "part": "vendor",
             "kind": "lead",
             "scene": "barge",
-            "text": "灵矽比千问打断延迟更低（RTC 约 0.7 秒，WS 约 0.2 秒），千问 WS 比 RTC 打断延迟更低（约 0.6 秒）。"
+            "text": "灵矽比千问打断延迟更低（RTC 约 0.5 秒，WS 约 0.2 秒），千问 WS 比 RTC 打断延迟更低（约 0.5 秒）。"
           },
           {
             "part": "vendor",
             "kind": "lead",
             "scene": "backchannel",
-            "text": "千问 RTC 的误停止率不到灵矽 RTC 的一半。"
+            "text": "千问 RTC 的误停止率不到灵矽 RTC 的一半，豆包 WS 的误停止率不到灵矽 WS 的一半。"
           },
           {
             "part": "vendor",
             "kind": "lead",
             "scene": "background_speech",
-            "text": "千问比灵矽更少被背景人声打断（RTC 约 33 个百分点，WS 约 33 个百分点）。"
+            "text": "千问 RTC 比灵矽 RTC 更少被背景人声打断（约 33 个百分点），豆包 WS 的误打断率不到千问 WS 的一半；千问 RTC 因背景人声误回复不到灵矽 RTC 的一半。"
           },
           {
             "part": "pending",
             "kind": "pending",
             "scene": "text",
             "text": "豆包 WS 不支持文本场景，不参与文本时延比较。"
-          },
-          {
-            "part": "pending",
-            "kind": "pending",
-            "scene": "barge",
-            "text": "豆包 WS 的插话打断不可评估，协议未提供所需证据。"
           }
         ]
       }
@@ -988,9 +581,9 @@
         "status": "succeeded",
         "definition_id": "linxd-release-realtime",
         "definition_version": 1,
-        "measurement_version": "measurement-v1",
+        "measurement_version": "measurement-v2",
         "boundary_note": "",
-        "report_url": "https://e-bench.8-136-149-131.sslip.io/benchmarks/d18f0740-8b42-5385-8095-d2662471fd66/report",
+        "report_url": "https://e-bench.qiniu.io/benchmarks/d18f0740-8b42-5385-8095-d2662471fd66/report",
         "models": {
           "linxd_rtc": "linx-qwen-flash-realtime",
           "linxd_ws": "linx-qwen-flash-realtime",
@@ -1001,27 +594,27 @@
         "metrics": {
           "linxd_rtc": {
             "connect_ms": {
-              "val": 234,
+              "val": 338,
               "n": 3,
               "status": "ok"
             },
             "ttft_ms": {
-              "val": 500,
+              "val": 341,
               "n": 3,
               "status": "ok"
             },
             "e2e_ms": {
-              "val": 1571,
+              "val": 1993,
               "n": 3,
               "status": "ok"
             },
             "ttfa_ms": {
-              "val": 736,
+              "val": 1154,
               "n": 3,
               "status": "ok"
             },
             "barge_confirm_ms": {
-              "val": 181,
+              "val": 164,
               "n": 3,
               "status": "ok"
             },
@@ -1063,27 +656,27 @@
           },
           "linxd_ws": {
             "connect_ms": {
-              "val": 155,
+              "val": 141,
               "n": 3,
               "status": "ok"
             },
             "ttft_ms": {
-              "val": 321,
+              "val": 589,
               "n": 3,
               "status": "ok"
             },
             "e2e_ms": {
-              "val": 1586,
+              "val": 1596,
               "n": 3,
               "status": "ok"
             },
             "ttfa_ms": {
-              "val": 864,
+              "val": 891,
               "n": 3,
               "status": "ok"
             },
             "barge_confirm_ms": {
-              "val": 116,
+              "val": 94,
               "n": 3,
               "status": "ok"
             },
@@ -1125,27 +718,27 @@
           },
           "qwen_rtc": {
             "connect_ms": {
-              "val": 329,
+              "val": 318,
               "n": 3,
               "status": "ok"
             },
             "ttft_ms": {
-              "val": 279,
+              "val": 215,
               "n": 3,
               "status": "ok"
             },
             "e2e_ms": {
-              "val": 1333,
+              "val": 1329,
               "n": 3,
               "status": "ok"
             },
             "ttfa_ms": {
-              "val": 448,
+              "val": 476,
               "n": 3,
               "status": "ok"
             },
             "barge_confirm_ms": {
-              "val": 742,
+              "val": 707,
               "n": 3,
               "status": "ok"
             },
@@ -1161,68 +754,6 @@
             },
             "bc_false_stop": {
               "val": 0,
-              "n": 3,
-              "status": "ok"
-            },
-            "bg_speech_fi": {
-              "val": 0,
-              "n": 3,
-              "status": "ok"
-            },
-            "bg_speech_fr": {
-              "val": 0,
-              "n": 6,
-              "status": "ok"
-            },
-            "bg_noise_fi": {
-              "val": 0,
-              "n": 3,
-              "status": "ok"
-            },
-            "bg_noise_fr": {
-              "val": 0,
-              "n": 6,
-              "status": "ok"
-            }
-          },
-          "qwen_ws": {
-            "connect_ms": {
-              "val": 108,
-              "n": 3,
-              "status": "ok"
-            },
-            "ttft_ms": {
-              "val": 245,
-              "n": 3,
-              "status": "ok"
-            },
-            "e2e_ms": {
-              "val": 927,
-              "n": 3,
-              "status": "ok"
-            },
-            "ttfa_ms": {
-              "val": 376,
-              "n": 3,
-              "status": "ok"
-            },
-            "barge_confirm_ms": {
-              "val": 275,
-              "n": 3,
-              "status": "ok"
-            },
-            "barge_success": {
-              "val": 100,
-              "n": 3,
-              "status": "ok"
-            },
-            "pause_takeover": {
-              "val": 0,
-              "n": 3,
-              "status": "ok"
-            },
-            "bc_false_stop": {
-              "val": 100,
               "n": 3,
               "status": "ok"
             },
@@ -1247,761 +778,29 @@
               "status": "ok"
             }
           },
-          "doubao_ws": {
-            "connect_ms": {
-              "val": 144,
-              "n": 3,
-              "status": "ok"
-            },
-            "ttft_ms": {
-              "val": null,
-              "n": 0,
-              "status": "unsupported",
-              "reason": "能力不支持"
-            },
-            "e2e_ms": {
-              "val": 1251,
-              "n": 3,
-              "status": "ok"
-            },
-            "ttfa_ms": {
-              "val": 452,
-              "n": 3,
-              "status": "ok"
-            },
-            "barge_confirm_ms": {
-              "val": null,
-              "n": 0,
-              "status": "missing"
-            },
-            "barge_success": {
-              "val": null,
-              "n": 0,
-              "status": "unsupported",
-              "reason": "协议未提供所需证据"
-            },
-            "pause_takeover": {
-              "val": 0,
-              "n": 3,
-              "status": "ok"
-            },
-            "bc_false_stop": {
-              "val": null,
-              "n": 0,
-              "status": "unsupported",
-              "reason": "协议未提供所需证据"
-            },
-            "bg_speech_fi": {
-              "val": null,
-              "n": 0,
-              "status": "unsupported",
-              "reason": "协议未提供所需证据"
-            },
-            "bg_speech_fr": {
-              "val": 0,
-              "n": 6,
-              "status": "ok"
-            },
-            "bg_noise_fi": {
-              "val": null,
-              "n": 0,
-              "status": "unsupported",
-              "reason": "协议未提供所需证据"
-            },
-            "bg_noise_fr": {
-              "val": 0,
-              "n": 6,
-              "status": "ok"
-            }
-          }
-        },
-        "conclusions": [
-          {
-            "part": "vendor",
-            "kind": "similar",
-            "scene": "all",
-            "text": "灵矽、千问和豆包总体可用率均为 100%。"
-          },
-          {
-            "part": "vendor",
-            "kind": "lead",
-            "scene": "connect",
-            "text": "灵矽和千问连接耗时无显著差异，千问 WS 比 RTC 连接更快（约 0.2 秒）。"
-          },
-          {
-            "part": "vendor",
-            "kind": "lead",
-            "scene": "text",
-            "text": "千问 RTC 比灵矽 RTC 文本回复延迟更低（约 0.2 秒），灵矽 WS 和千问 WS 文本回复延迟无显著差异，灵矽 WS 比 RTC 文本回复延迟更低（约 0.2 秒）。"
-          },
-          {
-            "part": "vendor",
-            "kind": "lead",
-            "scene": "shift",
-            "text": "千问 RTC 比灵矽 RTC 接话更快（约 0.2 秒），千问 WS 比豆包 WS 接话更快（约 0.3 秒），千问 WS 比 RTC 接话更快（约 0.4 秒）。"
-          },
-          {
-            "part": "vendor",
-            "kind": "lead",
-            "scene": "barge",
-            "text": "灵矽比千问打断延迟更低（RTC 约 0.6 秒，WS 约 0.2 秒），千问 WS 比 RTC 打断延迟更低（约 0.5 秒）。"
-          },
-          {
-            "part": "vendor",
-            "kind": "lead",
-            "scene": "backchannel",
-            "text": "千问 RTC 的误停止率不到灵矽 RTC 的一半。"
-          },
-          {
-            "part": "vendor",
-            "kind": "lead",
-            "scene": "background_speech",
-            "text": "千问 RTC 的误打断率不到灵矽 RTC 的一半，千问 WS 比灵矽 WS 更少被背景人声打断（约 33 个百分点）。"
-          },
-          {
-            "part": "pending",
-            "kind": "pending",
-            "scene": "text",
-            "text": "豆包 WS 不支持文本场景，不参与文本时延比较。"
-          },
-          {
-            "part": "pending",
-            "kind": "pending",
-            "scene": "barge",
-            "text": "豆包 WS 的插话打断不可评估，协议未提供所需证据。"
-          }
-        ]
-      }
-    },
-    {
-      "version": "v0.12.1",
-      "date": "2026-12-02",
-      "build": "20261202140130",
-      "issue_number": 3422,
-      "issue_url": "https://github.com/qbox/xrobotd/issues/3422",
-      "boundary_note": "",
-      "batch": {
-        "batch_id": "aacd73c8-fca2-59a0-945c-34e3bef24a02",
-        "status": "succeeded",
-        "definition_id": "linxd-release-realtime",
-        "definition_version": 1,
-        "measurement_version": "measurement-v1",
-        "boundary_note": "",
-        "report_url": "https://e-bench.8-136-149-131.sslip.io/benchmarks/aacd73c8-fca2-59a0-945c-34e3bef24a02/report",
-        "models": {
-          "linxd_rtc": "linx-qwen-flash-realtime",
-          "linxd_ws": "linx-qwen-flash-realtime",
-          "qwen_rtc": "qwen3.5-omni-flash-realtime",
-          "qwen_ws": "qwen3.5-omni-flash-realtime",
-          "doubao_ws": "doubao-seeduplex-3.0"
-        },
-        "metrics": {
-          "linxd_rtc": {
-            "connect_ms": {
-              "val": 254,
-              "n": 3,
-              "status": "ok"
-            },
-            "ttft_ms": {
-              "val": 373,
-              "n": 3,
-              "status": "ok"
-            },
-            "e2e_ms": {
-              "val": 1713,
-              "n": 3,
-              "status": "ok"
-            },
-            "ttfa_ms": {
-              "val": 879,
-              "n": 3,
-              "status": "ok"
-            },
-            "barge_confirm_ms": {
-              "val": 183,
-              "n": 3,
-              "status": "ok"
-            },
-            "barge_success": {
-              "val": 100,
-              "n": 3,
-              "status": "ok"
-            },
-            "pause_takeover": {
-              "val": 0,
-              "n": 3,
-              "status": "ok"
-            },
-            "bc_false_stop": {
-              "val": 100,
-              "n": 3,
-              "status": "ok"
-            },
-            "bg_speech_fi": {
-              "val": 100,
-              "n": 3,
-              "status": "ok"
-            },
-            "bg_speech_fr": {
-              "val": 0,
-              "n": 6,
-              "status": "ok"
-            },
-            "bg_noise_fi": {
-              "val": 0,
-              "n": 3,
-              "status": "ok"
-            },
-            "bg_noise_fr": {
-              "val": 0,
-              "n": 6,
-              "status": "ok"
-            }
-          },
-          "linxd_ws": {
-            "connect_ms": {
-              "val": 181,
-              "n": 3,
-              "status": "ok"
-            },
-            "ttft_ms": {
-              "val": 410,
-              "n": 3,
-              "status": "ok"
-            },
-            "e2e_ms": {
-              "val": 1613,
-              "n": 3,
-              "status": "ok"
-            },
-            "ttfa_ms": {
-              "val": 891,
-              "n": 3,
-              "status": "ok"
-            },
-            "barge_confirm_ms": {
-              "val": 112,
-              "n": 3,
-              "status": "ok"
-            },
-            "barge_success": {
-              "val": 100,
-              "n": 3,
-              "status": "ok"
-            },
-            "pause_takeover": {
-              "val": 0,
-              "n": 3,
-              "status": "ok"
-            },
-            "bc_false_stop": {
-              "val": 100,
-              "n": 3,
-              "status": "ok"
-            },
-            "bg_speech_fi": {
-              "val": 100,
-              "n": 3,
-              "status": "ok"
-            },
-            "bg_speech_fr": {
-              "val": 0,
-              "n": 6,
-              "status": "ok"
-            },
-            "bg_noise_fi": {
-              "val": 0,
-              "n": 3,
-              "status": "ok"
-            },
-            "bg_noise_fr": {
-              "val": 0,
-              "n": 6,
-              "status": "ok"
-            }
-          },
-          "qwen_rtc": {
-            "connect_ms": {
-              "val": 343,
-              "n": 3,
-              "status": "ok"
-            },
-            "ttft_ms": {
-              "val": 271,
-              "n": 3,
-              "status": "ok"
-            },
-            "e2e_ms": {
-              "val": 1338,
-              "n": 3,
-              "status": "ok"
-            },
-            "ttfa_ms": {
-              "val": 445,
-              "n": 3,
-              "status": "ok"
-            },
-            "barge_confirm_ms": {
-              "val": 779,
-              "n": 3,
-              "status": "ok"
-            },
-            "barge_success": {
-              "val": 100,
-              "n": 3,
-              "status": "ok"
-            },
-            "pause_takeover": {
-              "val": 0,
-              "n": 3,
-              "status": "ok"
-            },
-            "bc_false_stop": {
-              "val": 0,
-              "n": 3,
-              "status": "ok"
-            },
-            "bg_speech_fi": {
-              "val": 0,
-              "n": 3,
-              "status": "ok"
-            },
-            "bg_speech_fr": {
-              "val": 0,
-              "n": 6,
-              "status": "ok"
-            },
-            "bg_noise_fi": {
-              "val": 0,
-              "n": 3,
-              "status": "ok"
-            },
-            "bg_noise_fr": {
-              "val": 0,
-              "n": 6,
-              "status": "ok"
-            }
-          },
           "qwen_ws": {
             "connect_ms": {
-              "val": 103,
+              "val": 58,
               "n": 3,
               "status": "ok"
             },
             "ttft_ms": {
-              "val": 237,
+              "val": 218,
               "n": 3,
               "status": "ok"
             },
             "e2e_ms": {
-              "val": 924,
+              "val": 898,
               "n": 3,
               "status": "ok"
             },
             "ttfa_ms": {
-              "val": 375,
+              "val": 367,
               "n": 3,
               "status": "ok"
             },
             "barge_confirm_ms": {
-              "val": 271,
-              "n": 3,
-              "status": "ok"
-            },
-            "barge_success": {
-              "val": 100,
-              "n": 3,
-              "status": "ok"
-            },
-            "pause_takeover": {
-              "val": 0,
-              "n": 3,
-              "status": "ok"
-            },
-            "bc_false_stop": {
-              "val": 100,
-              "n": 3,
-              "status": "ok"
-            },
-            "bg_speech_fi": {
-              "val": 33.3,
-              "n": 3,
-              "status": "ok"
-            },
-            "bg_speech_fr": {
-              "val": 0,
-              "n": 6,
-              "status": "ok"
-            },
-            "bg_noise_fi": {
-              "val": 0,
-              "n": 3,
-              "status": "ok"
-            },
-            "bg_noise_fr": {
-              "val": 0,
-              "n": 6,
-              "status": "ok"
-            }
-          },
-          "doubao_ws": {
-            "connect_ms": {
-              "val": 156,
-              "n": 3,
-              "status": "ok"
-            },
-            "ttft_ms": {
-              "val": null,
-              "n": 0,
-              "status": "unsupported",
-              "reason": "能力不支持"
-            },
-            "e2e_ms": {
-              "val": 1304,
-              "n": 3,
-              "status": "ok"
-            },
-            "ttfa_ms": {
-              "val": 488,
-              "n": 3,
-              "status": "ok"
-            },
-            "barge_confirm_ms": {
-              "val": null,
-              "n": 0,
-              "status": "missing"
-            },
-            "barge_success": {
-              "val": null,
-              "n": 0,
-              "status": "unsupported",
-              "reason": "协议未提供所需证据"
-            },
-            "pause_takeover": {
-              "val": 0,
-              "n": 3,
-              "status": "ok"
-            },
-            "bc_false_stop": {
-              "val": null,
-              "n": 0,
-              "status": "unsupported",
-              "reason": "协议未提供所需证据"
-            },
-            "bg_speech_fi": {
-              "val": null,
-              "n": 0,
-              "status": "unsupported",
-              "reason": "协议未提供所需证据"
-            },
-            "bg_speech_fr": {
-              "val": 0,
-              "n": 6,
-              "status": "ok"
-            },
-            "bg_noise_fi": {
-              "val": null,
-              "n": 0,
-              "status": "unsupported",
-              "reason": "协议未提供所需证据"
-            },
-            "bg_noise_fr": {
-              "val": 0,
-              "n": 6,
-              "status": "ok"
-            }
-          }
-        },
-        "conclusions": [
-          {
-            "part": "vendor",
-            "kind": "similar",
-            "scene": "all",
-            "text": "灵矽、千问和豆包总体可用率均为 100%。"
-          },
-          {
-            "part": "vendor",
-            "kind": "lead",
-            "scene": "connect",
-            "text": "灵矽和千问连接耗时无显著差异，千问 WS 比 RTC 连接更快（约 0.2 秒）。"
-          },
-          {
-            "part": "vendor",
-            "kind": "lead",
-            "scene": "text",
-            "text": "千问比灵矽文本回复延迟更低（RTC 约 0.1 秒，WS 约 0.2 秒）。"
-          },
-          {
-            "part": "vendor",
-            "kind": "lead",
-            "scene": "shift",
-            "text": "千问 RTC 比灵矽 RTC 接话更快（约 0.4 秒），千问 WS 比豆包 WS 接话更快（约 0.4 秒），千问 WS 比 RTC 接话更快（约 0.4 秒）。"
-          },
-          {
-            "part": "vendor",
-            "kind": "lead",
-            "scene": "barge",
-            "text": "灵矽比千问打断延迟更低（RTC 约 0.6 秒，WS 约 0.2 秒），千问 WS 比 RTC 打断延迟更低（约 0.5 秒）。"
-          },
-          {
-            "part": "vendor",
-            "kind": "lead",
-            "scene": "backchannel",
-            "text": "千问 RTC 的误停止率不到灵矽 RTC 的一半。"
-          },
-          {
-            "part": "vendor",
-            "kind": "lead",
-            "scene": "background_speech",
-            "text": "千问的误打断率不到灵矽的一半。"
-          },
-          {
-            "part": "pending",
-            "kind": "pending",
-            "scene": "text",
-            "text": "豆包 WS 不支持文本场景，不参与文本时延比较。"
-          },
-          {
-            "part": "pending",
-            "kind": "pending",
-            "scene": "barge",
-            "text": "豆包 WS 的插话打断不可评估，协议未提供所需证据。"
-          }
-        ]
-      }
-    },
-    {
-      "version": "v0.12.2",
-      "date": "2026-12-03",
-      "build": "20261203161431",
-      "issue_number": 3430,
-      "issue_url": "https://github.com/qbox/xrobotd/issues/3430",
-      "boundary_note": "测量 v2",
-      "batch": {
-        "batch_id": "be2ccfa2-bd02-53d2-a6d8-92bc14945455",
-        "status": "succeeded",
-        "definition_id": "linxd-release-realtime",
-        "definition_version": 1,
-        "measurement_version": "measurement-v2",
-        "boundary_note": "测量 v2",
-        "report_url": "https://e-bench.8-136-149-131.sslip.io/benchmarks/be2ccfa2-bd02-53d2-a6d8-92bc14945455/report",
-        "models": {
-          "linxd_rtc": "linx-qwen-flash-realtime",
-          "linxd_ws": "linx-qwen-flash-realtime",
-          "qwen_rtc": "qwen3.5-omni-flash-realtime",
-          "qwen_ws": "qwen3.5-omni-flash-realtime",
-          "doubao_ws": "doubao-seeduplex-3.0"
-        },
-        "metrics": {
-          "linxd_rtc": {
-            "connect_ms": {
-              "val": 275,
-              "n": 3,
-              "status": "ok"
-            },
-            "ttft_ms": {
-              "val": 306,
-              "n": 3,
-              "status": "ok"
-            },
-            "e2e_ms": {
-              "val": 2093,
-              "n": 3,
-              "status": "ok"
-            },
-            "ttfa_ms": {
-              "val": 1258,
-              "n": 3,
-              "status": "ok"
-            },
-            "barge_confirm_ms": {
-              "val": 179,
-              "n": 3,
-              "status": "ok"
-            },
-            "barge_success": {
-              "val": 100,
-              "n": 3,
-              "status": "ok"
-            },
-            "pause_takeover": {
-              "val": 0,
-              "n": 3,
-              "status": "ok"
-            },
-            "bc_false_stop": {
-              "val": 100,
-              "n": 3,
-              "status": "ok"
-            },
-            "bg_speech_fi": {
-              "val": 100,
-              "n": 3,
-              "status": "ok"
-            },
-            "bg_speech_fr": {
-              "val": 0,
-              "n": 6,
-              "status": "ok"
-            },
-            "bg_noise_fi": {
-              "val": 0,
-              "n": 3,
-              "status": "ok"
-            },
-            "bg_noise_fr": {
-              "val": 0,
-              "n": 6,
-              "status": "ok"
-            }
-          },
-          "linxd_ws": {
-            "connect_ms": {
-              "val": 216,
-              "n": 3,
-              "status": "ok"
-            },
-            "ttft_ms": {
-              "val": 268,
-              "n": 3,
-              "status": "ok"
-            },
-            "e2e_ms": {
-              "val": 1632,
-              "n": 3,
-              "status": "ok"
-            },
-            "ttfa_ms": {
-              "val": 912,
-              "n": 3,
-              "status": "ok"
-            },
-            "barge_confirm_ms": {
-              "val": 113,
-              "n": 3,
-              "status": "ok"
-            },
-            "barge_success": {
-              "val": 100,
-              "n": 3,
-              "status": "ok"
-            },
-            "pause_takeover": {
-              "val": 0,
-              "n": 3,
-              "status": "ok"
-            },
-            "bc_false_stop": {
-              "val": 100,
-              "n": 3,
-              "status": "ok"
-            },
-            "bg_speech_fi": {
-              "val": 100,
-              "n": 3,
-              "status": "ok"
-            },
-            "bg_speech_fr": {
-              "val": 0,
-              "n": 6,
-              "status": "ok"
-            },
-            "bg_noise_fi": {
-              "val": 0,
-              "n": 3,
-              "status": "ok"
-            },
-            "bg_noise_fr": {
-              "val": 0,
-              "n": 6,
-              "status": "ok"
-            }
-          },
-          "qwen_rtc": {
-            "connect_ms": {
-              "val": 327,
-              "n": 3,
-              "status": "ok"
-            },
-            "ttft_ms": {
-              "val": 275,
-              "n": 3,
-              "status": "ok"
-            },
-            "e2e_ms": {
-              "val": 1338,
-              "n": 3,
-              "status": "ok"
-            },
-            "ttfa_ms": {
-              "val": 438,
-              "n": 3,
-              "status": "ok"
-            },
-            "barge_confirm_ms": {
-              "val": 719,
-              "n": 3,
-              "status": "ok"
-            },
-            "barge_success": {
-              "val": 100,
-              "n": 3,
-              "status": "ok"
-            },
-            "pause_takeover": {
-              "val": 0,
-              "n": 3,
-              "status": "ok"
-            },
-            "bc_false_stop": {
-              "val": 0,
-              "n": 3,
-              "status": "ok"
-            },
-            "bg_speech_fi": {
-              "val": 0,
-              "n": 3,
-              "status": "ok"
-            },
-            "bg_speech_fr": {
-              "val": 0,
-              "n": 6,
-              "status": "ok"
-            },
-            "bg_noise_fi": {
-              "val": 0,
-              "n": 3,
-              "status": "ok"
-            },
-            "bg_noise_fr": {
-              "val": 0,
-              "n": 6,
-              "status": "ok"
-            }
-          },
-          "qwen_ws": {
-            "connect_ms": {
-              "val": 118,
-              "n": 3,
-              "status": "ok"
-            },
-            "ttft_ms": {
-              "val": 255,
-              "n": 3,
-              "status": "ok"
-            },
-            "e2e_ms": {
-              "val": 955,
-              "n": 3,
-              "status": "ok"
-            },
-            "ttfa_ms": {
-              "val": 405,
-              "n": 3,
-              "status": "ok"
-            },
-            "barge_confirm_ms": {
-              "val": 282,
+              "val": 265,
               "n": 3,
               "status": "ok"
             },
@@ -2043,7 +842,7 @@
           },
           "doubao_ws": {
             "connect_ms": {
-              "val": 156,
+              "val": 218,
               "n": 3,
               "status": "ok"
             },
@@ -2054,17 +853,17 @@
               "reason": "能力不支持"
             },
             "e2e_ms": {
-              "val": 1208,
+              "val": 1148,
               "n": 3,
               "status": "ok"
             },
             "ttfa_ms": {
-              "val": 420,
+              "val": 407,
               "n": 3,
               "status": "ok"
             },
             "barge_confirm_ms": {
-              "val": 916,
+              "val": 849,
               "n": 3,
               "status": "ok"
             },
@@ -2116,19 +915,19 @@
             "part": "vendor",
             "kind": "lead",
             "scene": "connect",
-            "text": "灵矽和千问连接耗时无显著差异，千问 WS 比 RTC 连接更快（约 0.2 秒）。"
+            "text": "千问 WS 比豆包 WS 连接更快（约 0.2 秒），灵矽 RTC 和千问 RTC 连接耗时无显著差异，灵矽 WS 比 RTC 连接更快（约 0.2 秒），千问 WS 比 RTC 连接更快（约 0.3 秒）。"
           },
           {
             "part": "vendor",
-            "kind": "similar",
+            "kind": "lead",
             "scene": "text",
-            "text": "灵矽和千问文本回复延迟无显著差异。"
+            "text": "千问比灵矽文本回复延迟更低（RTC 约 0.1 秒，WS 约 0.4 秒），灵矽 RTC 比 WS 文本回复延迟更低（约 0.2 秒）。"
           },
           {
             "part": "vendor",
             "kind": "lead",
             "scene": "shift",
-            "text": "千问 RTC 比灵矽 RTC 接话更快（约 0.8 秒），千问 WS 比豆包 WS 接话更快（约 0.3 秒），灵矽 WS 比 RTC 接话更快（约 0.5 秒），千问 WS 比 RTC 接话更快（约 0.4 秒）。"
+            "text": "千问 RTC 比灵矽 RTC 接话更快（约 0.7 秒），千问 WS 比豆包 WS 接话更快（约 0.2 秒），灵矽 WS 比 RTC 接话更快（约 0.4 秒），千问 WS 比 RTC 接话更快（约 0.4 秒）。"
           },
           {
             "part": "vendor",
@@ -2146,7 +945,7 @@
             "part": "vendor",
             "kind": "lead",
             "scene": "background_speech",
-            "text": "千问 RTC 的误打断率不到灵矽 RTC 的一半，豆包 WS 的误打断率不到灵矽 WS 的一半。"
+            "text": "千问 RTC 比灵矽 RTC 更少被背景人声打断（约 33 个百分点），豆包 WS 的误打断率不到灵矽 WS 的一半。"
           },
           {
             "part": "pending",
