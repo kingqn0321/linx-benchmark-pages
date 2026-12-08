@@ -1,6 +1,6 @@
 {
   "schema_version": "benchmark-pages-v1",
-  "generated_at": "2026-12-08T16:06:05Z",
+  "generated_at": "2026-12-08T16:32:35Z",
   "environment": "production",
   "protocol": "xiaozhi",
   "metric_defs": [
@@ -882,6 +882,250 @@
             "kind": "lead",
             "scene": "shift",
             "text": "小智官方 WS 比灵矽 WS 接话更快（约 0.6 秒），小智官方 WS 比 MQTT 接话更快（约 0.4 秒）。"
+          },
+          {
+            "part": "vendor",
+            "kind": "similar",
+            "scene": "barge",
+            "text": "灵矽 WS 和小智官方 WS 打断延迟无显著差异。"
+          },
+          {
+            "part": "vendor",
+            "kind": "lead",
+            "scene": "backchannel",
+            "text": "灵矽 WS 的误停止率不到小智官方 WS 的一半。"
+          }
+        ]
+      }
+    },
+    {
+      "version": "v0.12.2",
+      "date": "2026-12-03",
+      "build": "20261203161431",
+      "issue_number": 3430,
+      "issue_url": "https://github.com/qbox/xrobotd/issues/3430",
+      "boundary_note": "",
+      "batch": {
+        "batch_id": "787ab64e-f3be-56e9-a57c-e4e1236c948d",
+        "status": "partial",
+        "definition_id": "linxd-release-xiaozhi",
+        "definition_version": 1,
+        "measurement_version": "measurement-v2",
+        "boundary_note": "",
+        "report_url": "https://e-bench.qiniu.io/benchmarks/787ab64e-f3be-56e9-a57c-e4e1236c948d/report",
+        "models": {},
+        "metrics": {
+          "linxd_ws": {
+            "connect_ms": {
+              "val": 119,
+              "n": 3,
+              "status": "ok"
+            },
+            "text_audio_ms": {
+              "val": 780,
+              "n": 3,
+              "status": "ok"
+            },
+            "e2e_ms": {
+              "val": 1391,
+              "n": 3,
+              "status": "ok"
+            },
+            "ttfa_ms": {
+              "val": 765,
+              "n": 3,
+              "status": "ok"
+            },
+            "barge_confirm_ms": {
+              "val": 456,
+              "n": 3,
+              "status": "ok"
+            },
+            "barge_success": {
+              "val": 100,
+              "n": 3,
+              "status": "ok"
+            },
+            "pause_takeover": {
+              "val": 0,
+              "n": 3,
+              "status": "ok"
+            },
+            "bc_false_stop": {
+              "val": 0,
+              "n": 3,
+              "status": "ok"
+            },
+            "bg_speech_fi": {
+              "val": 100,
+              "n": 3,
+              "status": "ok"
+            },
+            "bg_speech_fr": {
+              "val": 50,
+              "n": 6,
+              "status": "ok"
+            },
+            "bg_noise_fi": {
+              "val": 0,
+              "n": 3,
+              "status": "ok"
+            },
+            "bg_noise_fr": {
+              "val": 0,
+              "n": 6,
+              "status": "ok"
+            }
+          },
+          "xzme_mqtt": {
+            "connect_ms": {
+              "val": 284,
+              "n": 3,
+              "status": "ok"
+            },
+            "text_audio_ms": {
+              "val": 446,
+              "n": 3,
+              "status": "ok"
+            },
+            "e2e_ms": {
+              "val": 1022,
+              "n": 3,
+              "status": "ok"
+            },
+            "ttfa_ms": {
+              "val": 291,
+              "n": 3,
+              "status": "ok"
+            },
+            "barge_confirm_ms": {
+              "val": 459,
+              "n": 3,
+              "status": "ok"
+            },
+            "barge_success": {
+              "val": 100,
+              "n": 3,
+              "status": "ok"
+            },
+            "pause_takeover": {
+              "val": 0,
+              "n": 3,
+              "status": "ok"
+            },
+            "bc_false_stop": {
+              "val": 66.7,
+              "n": 3,
+              "status": "ok"
+            },
+            "bg_speech_fi": {
+              "val": 100,
+              "n": 3,
+              "status": "ok"
+            },
+            "bg_speech_fr": {
+              "val": 50,
+              "n": 6,
+              "status": "ok"
+            },
+            "bg_noise_fi": {
+              "val": 0,
+              "n": 3,
+              "status": "ok"
+            },
+            "bg_noise_fr": {
+              "val": 0,
+              "n": 5,
+              "status": "ok"
+            }
+          },
+          "xzme_ws": {
+            "connect_ms": {
+              "val": 214,
+              "n": 3,
+              "status": "ok"
+            },
+            "text_audio_ms": {
+              "val": 656,
+              "n": 3,
+              "status": "ok"
+            },
+            "e2e_ms": {
+              "val": 899,
+              "n": 3,
+              "status": "ok"
+            },
+            "ttfa_ms": {
+              "val": 327,
+              "n": 3,
+              "status": "ok"
+            },
+            "barge_confirm_ms": {
+              "val": 522,
+              "n": 3,
+              "status": "ok"
+            },
+            "barge_success": {
+              "val": 100,
+              "n": 3,
+              "status": "ok"
+            },
+            "pause_takeover": {
+              "val": 0,
+              "n": 3,
+              "status": "ok"
+            },
+            "bc_false_stop": {
+              "val": 100,
+              "n": 3,
+              "status": "ok"
+            },
+            "bg_speech_fi": {
+              "val": 100,
+              "n": 3,
+              "status": "ok"
+            },
+            "bg_speech_fr": {
+              "val": 60,
+              "n": 5,
+              "status": "ok"
+            },
+            "bg_noise_fi": {
+              "val": 0,
+              "n": 3,
+              "status": "ok"
+            },
+            "bg_noise_fr": {
+              "val": 0,
+              "n": 6,
+              "status": "ok"
+            }
+          }
+        },
+        "conclusions": [
+          {
+            "part": "vendor",
+            "kind": "lead",
+            "scene": "all",
+            "text": "灵矽 WS 比小智官方 WS 总体可用率更高（约 3 个百分点）。"
+          },
+          {
+            "part": "vendor",
+            "kind": "similar",
+            "scene": "connect",
+            "text": "灵矽 WS 和小智官方 WS 连接耗时无显著差异。"
+          },
+          {
+            "part": "vendor",
+            "kind": "lead",
+            "scene": "text",
+            "text": "小智官方 WS 比灵矽 WS 文本回复延迟更低（约 0.1 秒），小智官方 MQTT 比 WS 文本回复延迟更低（约 0.2 秒）。"
+          },
+          {
+            "part": "vendor",
+            "kind": "lead",
+            "scene": "shift",
+            "text": "小智官方 WS 比灵矽 WS 接话更快（约 0.5 秒），小智官方 WS 比 MQTT 接话更快（约 0.1 秒）。"
           },
           {
             "part": "vendor",
