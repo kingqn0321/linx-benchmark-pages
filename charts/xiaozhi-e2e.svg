@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="280" viewBox="0 0 920 280" role="img" aria-label="Xiaozhi · 端到端首音">
+  <rect x="0.5" y="0.5" width="919" height="279" rx="10" fill="#FFFFFF" stroke="#DCE4EF"/>
+  <text x="20" y="28" fill="#10233F" font-size="14" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif">Xiaozhi · 端到端首音</text>
+  <line x1="20.0" y1="48.0" x2="38.0" y2="48.0" stroke="#2457D6" stroke-width="2.5"/>
+  <text x="44.0" y="52.0" fill="#475569" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif">灵矽 WS</text>
+  <line x1="101.4" y1="48.0" x2="119.4" y2="48.0" stroke="#0E7490" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="125.4" y="52.0" fill="#475569" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif">小智官方 WS</text>
+  <line x1="205.8" y1="48.0" x2="223.8" y2="48.0" stroke="#075B46" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="229.8" y="52.0" fill="#475569" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif">小智官方 MQTT</text>
+  <line x1="64" y1="234.0" x2="876" y2="234.0" stroke="#E6EDF6" stroke-width="1"/>
+  <text x="54" y="238.0" text-anchor="end" fill="#64748B" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">1000ms</text>
+  <line x1="64" y1="200.8" x2="876" y2="200.8" stroke="#E6EDF6" stroke-width="1"/>
+  <text x="54" y="204.8" text-anchor="end" fill="#64748B" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">1500ms</text>
+  <line x1="64" y1="167.6" x2="876" y2="167.6" stroke="#E6EDF6" stroke-width="1"/>
+  <text x="54" y="171.6" text-anchor="end" fill="#64748B" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">2000ms</text>
+  <line x1="64" y1="134.4" x2="876" y2="134.4" stroke="#E6EDF6" stroke-width="1"/>
+  <text x="54" y="138.4" text-anchor="end" fill="#64748B" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">2500ms</text>
+  <line x1="64" y1="101.2" x2="876" y2="101.2" stroke="#E6EDF6" stroke-width="1"/>
+  <text x="54" y="105.2" text-anchor="end" fill="#64748B" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">3000ms</text>
+  <line x1="64" y1="68.0" x2="876" y2="68.0" stroke="#E6EDF6" stroke-width="1"/>
+  <text x="54" y="72.0" text-anchor="end" fill="#64748B" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">3500ms</text>
+  <text x="64.0" y="258" text-anchor="middle" fill="#10233F" font-size="11" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">v0.11.99</text>
+  <text x="64.0" y="272" text-anchor="middle" fill="#64748B" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">11-19</text>
+  <text x="334.7" y="258" text-anchor="middle" fill="#10233F" font-size="11" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">v0.12.0</text>
+  <text x="334.7" y="272" text-anchor="middle" fill="#64748B" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">12-02</text>
+  <text x="605.3" y="258" text-anchor="middle" fill="#10233F" font-size="11" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">v0.12.1</text>
+  <text x="605.3" y="272" text-anchor="middle" fill="#64748B" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">12-02</text>
+  <text x="876.0" y="258" text-anchor="middle" fill="#10233F" font-size="11" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">v0.12.2</text>
+  <text x="876.0" y="272" text-anchor="middle" fill="#64748B" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">12-03</text>
+  <polyline fill="none" stroke="#0E7490" stroke-width="2" stroke-dasharray="6 4" points="64.0,138.1 334.7,219.0 605.3,220.3 876.0,208.4"/>
+  <circle cx="64.0" cy="138.1" r="3.5" fill="#FFFFFF" stroke="#0E7490" stroke-width="2"/>
+  <circle cx="334.7" cy="219.0" r="3.5" fill="#FFFFFF" stroke="#0E7490" stroke-width="2"/>
+  <circle cx="605.3" cy="220.3" r="3.5" fill="#FFFFFF" stroke="#0E7490" stroke-width="2"/>
+  <circle cx="876.0" cy="208.4" r="3.5" fill="#FFFFFF" stroke="#0E7490" stroke-width="2"/>
+  <polyline fill="none" stroke="#075B46" stroke-width="2" stroke-dasharray="6 4" points="64.0,97.0 334.7,209.2 605.3,219.5 876.0,213.5"/>
+  <circle cx="64.0" cy="97.0" r="3.5" fill="#FFFFFF" stroke="#075B46" stroke-width="2"/>
+  <circle cx="334.7" cy="209.2" r="3.5" fill="#FFFFFF" stroke="#075B46" stroke-width="2"/>
+  <circle cx="605.3" cy="219.5" r="3.5" fill="#FFFFFF" stroke="#075B46" stroke-width="2"/>
+  <circle cx="876.0" cy="213.5" r="3.5" fill="#FFFFFF" stroke="#075B46" stroke-width="2"/>
+  <polyline fill="none" stroke="#2457D6" stroke-width="2.5" points="64.0,202.6 334.7,161.2 605.3,202.7 876.0,211.6"/>
+  <circle cx="64.0" cy="202.6" r="4.5" fill="#FFFFFF" stroke="#2457D6" stroke-width="2.5"/>
+  <circle cx="334.7" cy="161.2" r="4.5" fill="#FFFFFF" stroke="#2457D6" stroke-width="2.5"/>
+  <circle cx="605.3" cy="202.7" r="4.5" fill="#FFFFFF" stroke="#2457D6" stroke-width="2.5"/>
+  <circle cx="876.0" cy="211.6" r="4.5" fill="#FFFFFF" stroke="#2457D6" stroke-width="2.5"/>
+  <text x="64.0" y="192.6" text-anchor="middle" fill="#2457D6" font-size="11" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">1473</text>
+  <text x="334.7" y="151.2" text-anchor="middle" fill="#2457D6" font-size="11" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">2097</text>
+  <text x="605.3" y="192.7" text-anchor="middle" fill="#2457D6" font-size="11" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">1471</text>
+  <text x="876.0" y="201.6" text-anchor="middle" fill="#2457D6" font-size="11" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">1337</text>
+</svg>

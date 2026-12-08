@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>linx-benchmark · 基准测试报告</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="shell">
+  <div class="top-bar">
+    <div class="top-bar-left">
+      <h1 class="brand-title" id="brandTitle">linx-benchmark</h1>
+      <nav class="site-nav" aria-label="视图切换">
+        <button type="button" class="nav-tab active" data-tab="xiaozhi">Xiaozhi</button>
+        <button type="button" class="nav-tab" data-tab="realtime">Realtime</button>
+        <button type="button" class="nav-tab" data-tab="overview">发布历史</button>
+      </nav>
+    </div>
+    <div class="top-utility">
+      <a class="ext-link" id="ebenchTopLink" href="https://github.com/qbox/linx-benchmark/actions" target="_blank" rel="noopener">Actions ↗</a>
+    </div>
+  </div>
+
+  <div id="app" aria-live="polite">
+    <div class="empty-panel">
+      <h2>正在加载基准测试数据…</h2>
+      <p>读取 data/index.json</p>
+    </div>
+  </div>
+
+  <footer class="portal-footer">
+    <a href="https://github.com/qbox/linx-benchmark/blob/main/conf/release-definitions.json" target="_blank" rel="noopener">发布配置</a>
+    <span>·</span>
+    <a href="https://github.com/qbox/linx-benchmark/actions" target="_blank" rel="noopener">GitHub Actions</a>
+    <span>·</span>
+    <a href="data/index.json" target="_blank" rel="noopener">Raw JSON</a>
+    <span id="footerEbenchSep" hidden>·</span>
+    <a id="footerEbenchLink" href="#" target="_blank" rel="noopener" hidden>e-bench</a>
+  </footer>
+</main>
+
+<dialog class="detail-dialog" id="cellDialog">
+  <div class="dlg-head">
+    <h3 id="dlgTitle">指标详情</h3>
+    <button type="button" class="tool-btn" id="dlgClose">关闭</button>
+  </div>
+  <div class="dlg-body" id="dlgBody"></div>
+  <div class="dlg-foot">
+    <a class="btn-primary" id="dlgEbenchLink" href="#" target="_blank" rel="noopener" hidden>e-bench 录音与明细 ↗</a>
+    <button type="button" class="tool-btn" id="dlgOk">关闭</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
