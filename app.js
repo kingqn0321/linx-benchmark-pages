@@ -56,6 +56,35 @@
     return dataset.metric_defs[proto];
   }
 
+  function compactObjName(name) {
+    return String(name || '').replace(/WebSocket/g, 'WS');
+  }
+
+  function formatCompetitorSummary(competitors) {
+    if (!competitors || !competitors.length) return '—';
+    var groups = [];
+    var byVendor = Object.create(null);
+    competitors.forEach(function (c) {
+      var compact = compactObjName(c.name || c.id).trim();
+      var base = compact.replace(/\s*\([^()]*\)\s*$/, '').trim() || compact;
+      var tokens = base.split(/\s+/);
+      var vendor = tokens[0] || base;
+      var proto = tokens.length > 1 ? tokens.slice(1).join(' ') : '';
+      if (!byVendor[vendor]) {
+        byVendor[vendor] = { vendor: vendor, protos: [] };
+        groups.push(byVendor[vendor]);
+      }
+      if (proto && byVendor[vendor].protos.indexOf(proto) < 0) {
+        byVendor[vendor].protos.push(proto);
+      }
+    });
+    return groups.map(function (g) {
+      if (!g.protos.length) return g.vendor;
+      if (g.protos.length === 1) return g.vendor + ' ' + g.protos[0];
+      return g.vendor + ' (' + g.protos.join(' / ') + ')';
+    }).join(' · ');
+  }
+
   function formatVal(cellObj, unit) {
     if (!cellObj || cellObj.val === null || cellObj.val === undefined) {
       if (cellObj && cellObj.status === 'skipped') return '—';
@@ -243,12 +272,14 @@
 
     // 与 .github/scripts/benchmark_pages_sync.py 的 _history_col_header / _proto_summary 保持同一展示口径。
     function formatHistoryColTitle(protoLabel, primaries) {
-      if (primaries.length <= 1) return protoLabel + ' · 端到端首音';
-      var parts = primaries.map(function (o) {
-        var compact = String(o.name || o.id).replace(/WebSocket/g, 'WS');
+      var parts = (primaries || []).map(function (o) {
+        if (!o || !o.name || o.name === o.id) return '';
+        var compact = compactObjName(o.name).trim();
         var tokens = compact.split(/\s+/);
-        return tokens.length > 1 ? tokens.slice(1).join(' ') : compact;
-      });
+        var label = tokens.length > 1 ? tokens.slice(1).join(' ') : compact;
+        return label.replace(/\s*\(([^()]*)\)\s*$/, ' $1').trim();
+      }).filter(Boolean);
+      if (!parts.length) return protoLabel + ' · 端到端首音';
       return protoLabel + ' · 端到端首音 (' + parts.join(' / ') + ')';
     }
 
@@ -279,7 +310,7 @@
       '</div>' +
       '<div class="matrix-wrap"><table class="history-table">' +
         '<thead><tr>' +
-          '<th>版本</th><th>日期</th><th>' + esc(formatHistoryColTitle('Xiaozhi', xzPrimaries)) + '</th><th>' + esc(formatHistoryColTitle('Realtime', rtPrimaries)) + '</th><th>链接</th>' +
+          '<th>版本</th><th>日期</th><th>' + esc(formatHistoryColTitle('Xiaozhi', xzMeta.primary)) + '</th><th>' + esc(formatHistoryColTitle('Realtime', rtMeta.primary)) + '</th><th>链接</th>' +
         '</tr></thead><tbody>';
 
     for (var i = releases.length - 1; i >= 0; i--) {
@@ -343,7 +374,7 @@
     return '<div class="protocol-card">' +
       '<div class="protocol-card-head">' +
         '<div class="protocol-name">' + esc(title) + '</div>' +
-        '<span class="pill pill-neutral">' + esc(objInfo.name) + '</span>' +
+        '<span class="pill pill-neutral">' + esc(compactObjName(objInfo.name)) + '</span>' +
       '</div>' +
       '<div class="kpi-strip">' + kpisHtml + '</div>' +
       '<div class="protocol-card-foot">' +
@@ -390,11 +421,11 @@
 
     var objSwitchHtml = primaryList.length > 1
       ? '<div class="seg-inline">' + primaryList.map(function (o) {
-          return '<button type="button" class="' + (o.id === objId ? 'active' : '') + '" data-obj="' + esc(proto + ':' + o.id) + '">' + esc(o.name) + '</button>';
+          return '<button type="button" class="' + (o.id === objId ? 'active' : '') + '" data-obj="' + esc(proto + ':' + o.id) + '">' + esc(compactObjName(o.name)) + '</button>';
         }).join('') + '</div>'
-      : '<span class="env-val">' + esc(objInfo.name) + '</span>';
+      : '<span class="env-val">' + esc(compactObjName(objInfo.name)) + '</span>';
 
-    var compNames = meta.competitors.length ? meta.competitors.map(function (c) { return c.name; }).join(' · ') : '—';
+    var compNames = formatCompetitorSummary(meta.competitors);
     var latestIssueHref = safeHref(latest.issue_url);
 
     var html = '<section class="environment-bar" aria-label="当前摘要">' +
@@ -542,7 +573,7 @@
     if (showComp) {
       meta.competitors.forEach(function (c, cIdx) {
         html += '<th class="' + (cIdx === 0 ? 'col-competitor' : '') + '" style="background:#F7FAFE">' +
-          '<div class="col-ver" style="font-family:var(--font-sans);font-size:12px">' + esc(c.name) + '</div>' +
+          '<div class="col-ver" style="font-family:var(--font-sans);font-size:12px">' + esc(compactObjName(c.name)) + '</div>' +
           '<div class="col-date">' + esc(latest.version) + ' 同批</div>' +
         '</th>';
       });
@@ -637,9 +668,9 @@
     if (mDef.id !== metricId) state.chartMetric[proto] = mDef.id;
 
     var seriesList = [
-      { id: objInfo.id, name: objInfo.name, color: objInfo.color || '#2457D6', dashed: false }
+      { id: objInfo.id, name: compactObjName(objInfo.name), color: objInfo.color || '#2457D6', dashed: false }
     ].concat(meta.competitors.map(function (c) {
-      return { id: c.id, name: c.name, color: c.color || '#075B46', dashed: true };
+      return { id: c.id, name: compactObjName(c.name), color: c.color || '#075B46', dashed: true };
     }));
 
     var metricOptions = activeDefs.map(function (d) {
@@ -889,7 +920,7 @@
     }
 
     var bodyHtml = '<div class="dlg-kv">' +
-      '<div class="dlg-k">对象</div><div class="dlg-v">' + esc(objInfo.name) + '</div>' +
+      '<div class="dlg-k">对象</div><div class="dlg-v">' + esc(compactObjName(objInfo.name)) + '</div>' +
       (modelName ? '<div class="dlg-k">模型</div><div class="dlg-v">' + esc(modelName) + '</div>' : '') +
       '<div class="dlg-k">结果</div><div class="dlg-v">' + esc(formatVal(cObj, mDef.unit)) + '</div>' +
       '<div class="dlg-k">样本</div><div class="dlg-v">' + esc(sampleText) + '</div>' +
@@ -1089,7 +1120,7 @@
           var rows = seriesList.map(function (s) {
             if (state.hiddenSeries[proto + ':' + s.id]) return '';
             var c = r[proto].metrics && r[proto].metrics[s.id] ? r[proto].metrics[s.id][mDef.id] : null;
-            return '<div class="tt-row"><span>' + esc(s.name) + '</span><span>' + esc(formatVal(c, mDef.unit)) + '</span></div>';
+            return '<div class="tt-row"><span>' + esc(compactObjName(s.name)) + '</span><span>' + esc(formatVal(c, mDef.unit)) + '</span></div>';
           }).join('');
           tooltip.innerHTML = '<div class="tt-title">' + esc(r.version) + '</div>' + rows;
           tooltip.style.display = 'block';
