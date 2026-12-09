@@ -65,7 +65,8 @@
       return '—';
     }
     if (unit === 'ms') return Math.round(cellObj.val) + ' ms';
-    return (Math.round(cellObj.val * 10) / 10).toFixed(cellObj.val % 1 === 0 ? 0 : 1) + '%';
+    var roundedPct = Math.round(cellObj.val * 10) / 10;
+    return (roundedPct % 1 === 0 ? roundedPct.toFixed(0) : roundedPct.toFixed(1)) + '%';
   }
 
   function calcDelta(mDef, cellA, cellB) {
@@ -84,7 +85,7 @@
       : (absDiff >= threshAbs);
     var sign = rounded > 0 ? '+' : '';
     var text = mDef.unit === 'ms'
-      ? sign + rounded + 'ms (' + (diff > 0 ? '+' : '') + (cellA.val !== 0 ? ((diff / cellA.val) * 100).toFixed(1) : '0.0') + '%)'
+      ? sign + rounded + 'ms' + (cellA.val !== 0 ? ' (' + (diff > 0 ? '+' : '') + ((diff / cellA.val) * 100).toFixed(1) + '%)' : '')
       : sign + rounded + 'pp';
     if (!significant) return { verdict: 'flat', text: text };
     var improved = mDef.dir === 'lower' ? diff < 0 : diff > 0;
@@ -241,6 +242,37 @@
       '</div>' +
     '</section>';
 
+    // 与 .github/scripts/benchmark_pages_sync.py 的 _history_col_header / _proto_summary 保持同一展示口径。
+    function formatHistoryColTitle(protoLabel, primaries) {
+      if (primaries.length <= 1) return protoLabel + ' · 端到端首音';
+      var parts = primaries.map(function (o) {
+        var compact = String(o.name || o.id).replace(/WebSocket/g, 'WS');
+        var tokens = compact.split(/\s+/);
+        return tokens.length > 1 ? tokens.slice(1).join(' ') : compact;
+      });
+      return protoLabel + ' · 端到端首音 (' + parts.join(' / ') + ')';
+    }
+
+    function formatHistoryE2E(batch, primaries) {
+      if (!batch || !primaries.length) return '';
+      var cells = primaries.map(function (o) {
+        return batch.metrics && batch.metrics[o.id] ? batch.metrics[o.id].e2e_ms : null;
+      });
+      if (cells.length === 1) return formatVal(cells[0], 'ms');
+      var allValid = cells.every(function (c) { return c && c.val !== null && c.val !== undefined; });
+      if (allValid) {
+        return cells.map(function (c) { return String(Math.round(c.val)); }).join(' / ') + ' ms';
+      }
+      var formatted = cells.map(function (c) { return formatVal(c, 'ms'); });
+      if (formatted.every(function (t) { return t === '—'; })) return '';
+      return formatted.join(' / ');
+    }
+
+    var xzMeta = getObjectMeta('xiaozhi');
+    var rtMeta = getObjectMeta('realtime');
+    var xzPrimaries = xzMeta.primary.length ? xzMeta.primary : (state.primaryObj.xiaozhi ? [{ id: state.primaryObj.xiaozhi, name: state.primaryObj.xiaozhi }] : []);
+    var rtPrimaries = rtMeta.primary.length ? rtMeta.primary : (state.primaryObj.realtime ? [{ id: state.primaryObj.realtime, name: state.primaryObj.realtime }] : []);
+
     html += '<section class="card">' +
       '<div class="card-heading">' +
         '<div><p class="eyebrow">Archive</p><h2>历史版本</h2></div>' +
@@ -248,27 +280,24 @@
       '</div>' +
       '<div class="matrix-wrap"><table class="history-table">' +
         '<thead><tr>' +
-          '<th>版本</th><th>日期</th><th>Xiaozhi · 端到端首音</th><th>Realtime · 端到端首音</th><th>链接</th>' +
+          '<th>版本</th><th>日期</th><th>' + esc(formatHistoryColTitle('Xiaozhi', xzPrimaries)) + '</th><th>' + esc(formatHistoryColTitle('Realtime', rtPrimaries)) + '</th><th>链接</th>' +
         '</tr></thead><tbody>';
-
-    var xzPrimary = state.primaryObj.xiaozhi;
-    var rtPrimary = state.primaryObj.realtime;
 
     for (var i = releases.length - 1; i >= 0; i--) {
       var r = releases[i];
       var rIssue = safeHref(r.issue_url);
       var xzBatch = r.xiaozhi;
       var rtBatch = r.realtime;
-      var xzCell = xzBatch && xzBatch.metrics && xzPrimary ? xzBatch.metrics[xzPrimary] && xzBatch.metrics[xzPrimary].e2e_ms : null;
-      var rtCell = rtBatch && rtBatch.metrics && rtPrimary ? rtBatch.metrics[rtPrimary] && rtBatch.metrics[rtPrimary].e2e_ms : null;
       var xzHref = xzBatch ? safeHref(xzBatch.report_url) : '';
       var rtHref = rtBatch ? safeHref(rtBatch.report_url) : '';
+      var xzE2E = formatHistoryE2E(xzBatch, xzPrimaries);
+      var rtE2E = formatHistoryE2E(rtBatch, rtPrimaries);
 
       html += '<tr>' +
         '<td><strong class="mono">' + esc(r.version) + '</strong>' + (rIssue ? ' <a href="' + esc(rIssue) + '" target="_blank" rel="noopener">#' + esc(r.issue_number) + '</a>' : '') + '</td>' +
         '<td class="mono">' + esc(r.date || '—') + '</td>' +
-        '<td class="mono">' + (xzBatch ? esc(formatVal(xzCell, 'ms')) : '<span class="delta-flat">—</span>') + '</td>' +
-        '<td class="mono">' + (rtBatch ? esc(formatVal(rtCell, 'ms')) : '<span class="delta-flat">—</span>') + '</td>' +
+        '<td class="mono">' + (xzE2E ? esc(xzE2E) : '<span class="delta-flat">—</span>') + '</td>' +
+        '<td class="mono">' + (rtE2E ? esc(rtE2E) : '<span class="delta-flat">—</span>') + '</td>' +
         '<td>' +
           '<button type="button" class="tool-btn" style="height:26px;padding:0 8px;margin-right:8px" data-jump-ver="' + esc(r.version) + '">矩阵</button>' +
           (xzHref ? '<a href="' + esc(xzHref) + '" target="_blank" rel="noopener" style="font-size:12px;margin-right:8px">Xiaozhi ↗</a>' : '') +
@@ -321,7 +350,7 @@
       '<div class="protocol-card-foot">' +
         '<code class="mono">' + esc(pData.batch_id) + '</code>' +
         '<div class="result-links">' +
-          (reportHref ? '<a href="' + esc(reportHref) + '" target="_blank" rel="noopener">明细 ↗</a>' : '') +
+          (reportHref ? '<a href="' + esc(reportHref) + '" target="_blank" rel="noopener">报告 ↗</a>' : '') +
           '<button type="button" class="tool-btn" style="height:26px;padding:0 9px" data-jump="' + esc(proto) + '">矩阵 →</button>' +
         '</div>' +
       '</div>' +
@@ -397,7 +426,7 @@
         '<span class="commit-count">' + visible.length + ' / ' + filtered.length + ' 个版本</span>' +
         '<div class="pagination">' + pageBtns + '</div>' +
         '<div class="result-links">' +
-          (latestReportHref ? '<a href="' + esc(latestReportHref) + '" target="_blank" rel="noopener">最新明细 ↗</a>' : '') +
+          (latestReportHref ? '<a href="' + esc(latestReportHref) + '" target="_blank" rel="noopener">最新报告 ↗</a>' : '') +
           '<a href="data/' + esc(proto) + '.json" target="_blank" rel="noopener">Raw JSON</a>' +
         '</div>' +
       '</div>' +
@@ -506,7 +535,7 @@
       var reportHref = safeHref(r[proto].report_url);
       var linkParts = [];
       if (issueHref) linkParts.push('<a href="' + esc(issueHref) + '" target="_blank" rel="noopener">#' + esc(r.issue_number) + '</a>');
-      if (reportHref) linkParts.push('<a href="' + esc(reportHref) + '" target="_blank" rel="noopener">明细 ↗</a>');
+      if (reportHref) linkParts.push('<a href="' + esc(reportHref) + '" target="_blank" rel="noopener">报告 ↗</a>');
 
       html += '<th class="' + cls.join(' ') + '">' +
         '<button type="button" class="col-release-btn" data-pick-ver="' + esc(proto + ':' + idx) + '" title="点击设为 A / B 对比">' +
@@ -621,7 +650,7 @@
     }));
 
     var metricOptions = activeDefs.map(function (d) {
-      var label = d.scene + ' · ' + d.label + (d.role === 'secondary' ? '（次）' : '');
+      var label = d.scene + ' · ' + d.label;
       return '<option value="' + esc(d.id) + '"' + (d.id === mDef.id ? ' selected' : '') + '>' + esc(label) + '</option>';
     }).join('');
 
@@ -757,6 +786,7 @@
 
     var titleEl = document.getElementById('dlgTitle');
     var bodyEl = document.getElementById('dlgBody');
+    var footEl = document.getElementById('dlgFoot');
     var linkEl = document.getElementById('dlgEbenchLink');
     if (titleEl) titleEl.textContent = r.version + ' · ' + mDef.scene + ' · ' + mDef.label;
 
@@ -773,8 +803,10 @@
     '</div>';
     if (bodyEl) bodyEl.innerHTML = bodyHtml;
     if (linkEl) {
-      if (reportHref) { linkEl.href = reportHref; linkEl.hidden = false; }
-      else { linkEl.hidden = true; }
+      linkEl.href = reportHref || '#';
+    }
+    if (footEl) {
+      footEl.hidden = !reportHref;
     }
     var dlg = document.getElementById('cellDialog');
     if (dlg && typeof dlg.showModal === 'function') dlg.showModal();
@@ -840,12 +872,23 @@
 
     var verFilter = document.getElementById('verFilter');
     if (verFilter) {
-      verFilter.addEventListener('input', function () {
+      var isComposing = false;
+      var applyFilter = function () {
+        if (verFilter.value === state.filterText) return;
         state.filterText = verFilter.value;
         state.page = 1;
         render();
         var nextInput = document.getElementById('verFilter');
         if (nextInput) { nextInput.focus(); nextInput.setSelectionRange(nextInput.value.length, nextInput.value.length); }
+      };
+      verFilter.addEventListener('compositionstart', function () { isComposing = true; });
+      verFilter.addEventListener('compositionend', function () {
+        isComposing = false;
+        applyFilter();
+      });
+      verFilter.addEventListener('input', function (ev) {
+        if (isComposing || ev.isComposing) return;
+        applyFilter();
       });
     }
     var pageSizeSelect = document.getElementById('pageSizeSelect');
@@ -974,9 +1017,17 @@
 
   var dlg = document.getElementById('cellDialog');
   var dlgClose = document.getElementById('dlgClose');
-  var dlgOk = document.getElementById('dlgOk');
   if (dlg && dlgClose) dlgClose.addEventListener('click', function () { dlg.close(); });
-  if (dlg && dlgOk) dlgOk.addEventListener('click', function () { dlg.close(); });
+  if (dlg) {
+    dlg.addEventListener('mousedown', function (ev) {
+      // 遮罩点击的 target 是 dialog 本身，用坐标排除内部区域并避免拖选松手误关。
+      if (ev.target !== dlg) return;
+      var rect = dlg.getBoundingClientRect();
+      if (ev.clientX < rect.left || ev.clientX > rect.right || ev.clientY < rect.top || ev.clientY > rect.bottom) {
+        dlg.close();
+      }
+    });
+  }
 
   fetch(DATA_URL, { cache: 'no-cache' })
     .then(function (resp) {

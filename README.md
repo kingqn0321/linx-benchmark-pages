@@ -109,7 +109,7 @@
 
 ## 发布历史
 
-| 版本 | 日期 | Xiaozhi 首音 | Realtime 首音 (WebRTC / WS) | 明细 |
+| 版本 | 日期 | Xiaozhi 首音 | Realtime 首音 (WebRTC / WS) | 报告 |
 | --- | --- | ---: | ---: | --- |
 | `v0.12.2` ([#3430](https://github.com/qbox/xrobotd/issues/3430)) | 2026-12-03 | 1514 ms | 2125 / 1521 ms | [Xiaozhi](https://e-bench.qiniu.io/benchmarks/787ab64e-f3be-56e9-a57c-e4e1236c948d/report) · [Realtime](https://e-bench.qiniu.io/benchmarks/be2ccfa2-bd02-53d2-a6d8-92bc14945455/report) |
 | `v0.12.1` ([#3422](https://github.com/qbox/xrobotd/issues/3422)) | 2026-12-02 | 1479 ms | 2098 / 1507 ms | [Xiaozhi](https://e-bench.qiniu.io/benchmarks/38d8fad7-6ff6-5b42-958a-1d4dbb3a8d32/report) · [Realtime](https://e-bench.qiniu.io/benchmarks/aacd73c8-fca2-59a0-945c-34e3bef24a02/report) |
@@ -119,4 +119,4 @@
 
 ---
 
-<sub>🟢/🔴 表示较上版显著变化（延迟 ≥10% 且超阈值，比率 ≥5pp） · 环境：`production` · 共 `5` 个发布版本 · 更新于 `2026-12-09 10:51:04 UTC+8` · Raw JSON：[index](data/index.json) / [xiaozhi](data/xiaozhi.json) / [realtime](data/realtime.json)</sub>
+<sub>🟢/🔴 表示较上版显著变化（延迟 ≥10% 且超阈值，比率 ≥5pp） · 环境：`production` · 共 `5` 个发布版本 · 更新于 `2026-12-09 14:48:08 UTC+8` · Raw JSON：[index](data/index.json) / [xiaozhi](data/xiaozhi.json) / [realtime](data/realtime.json)</sub>

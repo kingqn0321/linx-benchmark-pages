@@ -1,6 +1,6 @@
 {
   "schema_version": "benchmark-pages-v1",
-  "generated_at": "2026-12-09T02:51:04Z",
+  "generated_at": "2026-12-09T06:48:08Z",
   "environment": "production",
   "protocol": "realtime",
   "metric_defs": [
