@@ -60,6 +60,7 @@
     if (!cellObj || cellObj.val === null || cellObj.val === undefined) {
       if (cellObj && cellObj.status === 'skipped') return '—';
       if (cellObj && cellObj.status === 'insufficient') return '证据不足';
+      if (cellObj && cellObj.status === 'no_valid_sample') return '无有效样本';
       if (cellObj && cellObj.status === 'missing') return '未获得结果';
       if (cellObj && cellObj.status === 'unsupported') return 'N/A';
       return '—';
@@ -156,12 +157,10 @@
 
   function initDefaultsFromDataset() {
     var envUrl = safeHref(dataset && dataset.benchmark_base_url);
-    var topLink = document.getElementById('ebenchTopLink');
     var footerLink = document.getElementById('footerEbenchLink');
     var footerSep = document.getElementById('footerEbenchSep');
     if (envUrl) {
       var benchUrl = envUrl.replace(/\/$/, '') + '/benchmarks';
-      if (topLink) { topLink.href = benchUrl; topLink.textContent = 'e-bench ↗'; }
       if (footerLink) { footerLink.href = benchUrl; footerLink.hidden = false; }
       if (footerSep) { footerSep.hidden = false; }
     }
@@ -372,7 +371,6 @@
 
     var defs = getMetricDefs(proto);
     var latest = releases[releases.length - 1];
-    var latestBatch = latest[proto];
     var ab = state.ab[proto];
     var idxA = ab[0], idxB = ab[1];
 
@@ -398,7 +396,6 @@
 
     var compNames = meta.competitors.length ? meta.competitors.map(function (c) { return c.name; }).join(' · ') : '—';
     var latestIssueHref = safeHref(latest.issue_url);
-    var latestReportHref = safeHref(latestBatch.report_url);
 
     var html = '<section class="environment-bar" aria-label="当前摘要">' +
       '<div><span class="env-label">最新版本</span><span class="env-val"><span class="mono">' + esc(latest.version) + '</span>' + (latest.date ? ' · ' + esc(latest.date) : '') + (latestIssueHref ? ' · <a href="' + esc(latestIssueHref) + '" target="_blank" rel="noopener">#' + esc(latest.issue_number) + ' ↗</a>' : '') + '</span></div>' +
@@ -425,10 +422,6 @@
       '<div class="toolbar-right">' +
         '<span class="commit-count">' + visible.length + ' / ' + filtered.length + ' 个版本</span>' +
         '<div class="pagination">' + pageBtns + '</div>' +
-        '<div class="result-links">' +
-          (latestReportHref ? '<a href="' + esc(latestReportHref) + '" target="_blank" rel="noopener">最新报告 ↗</a>' : '') +
-          '<a href="data/' + esc(proto) + '.json" target="_blank" rel="noopener">Raw JSON</a>' +
-        '</div>' +
       '</div>' +
     '</section>';
 
@@ -770,6 +763,84 @@
     return '<polyline fill="none" stroke="' + esc(s.color) + '" stroke-width="' + (s.dashed ? 2 : 2.5) + '"' + (s.dashed ? ' stroke-dasharray="6 4"' : '') + ' points="' + pts + '"/>';
   }
 
+  function rateDialogTone(val, dir) {
+    if (typeof val !== 'number') return '';
+    if (dir === 'higher') {
+      if (val <= SUCCESS_RATE_BAD_PCT) return 'dlg-bad';
+      return val >= FULL_RATE_PCT ? 'dlg-good' : 'dlg-warn';
+    }
+    if (val >= ERROR_RATE_BAD_PCT) return 'dlg-bad';
+    return val === 0 ? 'dlg-good' : 'dlg-warn';
+  }
+
+  function buildDetailExtras(metricId, objMetrics, cObj) {
+    var rows = [];
+    if (!objMetrics) return rows;
+
+    if (metricId === 'availability' && cObj && Array.isArray(cObj.failures) && cObj.failures.length) {
+      cObj.failures.forEach(function (f) {
+        if (!f || !f.scene) return;
+        var detail = f.scene + ' 失败 ' + f.failed + '/' + f.total;
+        if (Array.isArray(f.errors) && f.errors.length) {
+          detail += '（' + f.errors.join(', ') + '）';
+        }
+        rows.push({ k: rows.length === 0 ? '失败探测' : '', v: detail, cls: 'dlg-bad' });
+      });
+    } else if (metricId === 'e2e_ms' || metricId === 'ttfa_ms' || metricId === 'turn_response') {
+      var e2eCell = objMetrics.e2e_ms;
+      var ttfaCell = objMetrics.ttfa_ms;
+      var trCell = objMetrics.turn_response;
+      var ep = e2eCell && typeof e2eCell.endpoint_ms === 'number' ? e2eCell.endpoint_ms : null;
+      if (ep !== null) rows.push({ k: '判停延迟', v: Math.round(ep) + ' ms', cls: '' });
+      if (metricId !== 'e2e_ms' && e2eCell && e2eCell.val !== null && e2eCell.val !== undefined) {
+        rows.push({ k: '端到端首音', v: formatVal(e2eCell, 'ms'), cls: '' });
+      }
+      if (metricId !== 'ttfa_ms' && ttfaCell && ttfaCell.val !== null && ttfaCell.val !== undefined) {
+        rows.push({ k: 'TTFA', v: formatVal(ttfaCell, 'ms'), cls: '' });
+      }
+      if (metricId !== 'turn_response' && trCell && trCell.val !== null && trCell.val !== undefined) {
+        var trVal = formatVal(trCell, '%');
+        if (typeof trCell.ok === 'number' && trCell.n > 0) trVal += ' (' + trCell.ok + '/' + trCell.n + ')';
+        rows.push({ k: '接话率', v: trVal, cls: rateDialogTone(trCell.val, 'higher') });
+      }
+    } else if (metricId === 'barge_confirm_ms' || metricId === 'barge_success') {
+      var bcCell = objMetrics.barge_confirm_ms;
+      var bsCell = objMetrics.barge_success;
+      if (metricId !== 'barge_confirm_ms' && bcCell && bcCell.val !== null && bcCell.val !== undefined) {
+        rows.push({ k: '打断延迟', v: formatVal(bcCell, 'ms'), cls: '' });
+      }
+      if (metricId !== 'barge_success' && bsCell && bsCell.val !== null && bsCell.val !== undefined) {
+        var bsVal = formatVal(bsCell, '%');
+        if (typeof bsCell.ok === 'number' && bsCell.n > 0) bsVal += ' (' + bsCell.ok + '/' + bsCell.n + ')';
+        rows.push({ k: '打断成功率', v: bsVal, cls: rateDialogTone(bsCell.val, 'higher') });
+      }
+      var fu = bcCell && bcCell.followup;
+      if (fu && typeof fu.val === 'number' && fu.n > 0) {
+        var fuVal = formatVal({ val: fu.val }, '%');
+        if (typeof fu.ok === 'number') fuVal += ' (' + fu.ok + '/' + fu.n + ')';
+        rows.push({ k: '新话轮接话率', v: fuVal, cls: rateDialogTone(fu.val, 'higher') });
+      }
+    } else if ((metricId === 'bg_speech_fr' || metricId === 'bg_noise_fr') && cObj && cObj.stages) {
+      var mix = cObj.stages.mix;
+      var inj = cObj.stages.inject;
+      if (mix && typeof mix.val === 'number' && mix.n > 0) {
+        rows.push({
+          k: '用户说话阶段',
+          v: formatVal({ val: mix.val }, '%') + ' (' + mix.hit + '/' + mix.n + ')',
+          cls: rateDialogTone(mix.val, 'lower')
+        });
+      }
+      if (inj && typeof inj.val === 'number' && inj.n > 0) {
+        rows.push({
+          k: '模型播报阶段',
+          v: formatVal({ val: inj.val }, '%') + ' (' + inj.hit + '/' + inj.n + ')',
+          cls: rateDialogTone(inj.val, 'lower')
+        });
+      }
+    }
+    return rows;
+  }
+
   function openCellDetail(proto, relIdx, objId, metricId) {
     var releases = getProtocolReleases(proto);
     var r = releases[relIdx];
@@ -780,7 +851,8 @@
     var allObjs = meta.primary.concat(meta.competitors);
     var objInfo = allObjs.find(function (o) { return o.id === objId; }) || { name: objId, model: '' };
     var pData = r[proto];
-    var cObj = pData.metrics && pData.metrics[objId] ? pData.metrics[objId][metricId] : null;
+    var objMetrics = pData.metrics ? pData.metrics[objId] : null;
+    var cObj = objMetrics ? objMetrics[metricId] : null;
     var issueHref = safeHref(r.issue_url);
     var reportHref = safeHref(pData.report_url);
 
@@ -791,15 +863,40 @@
     if (titleEl) titleEl.textContent = r.version + ' · ' + mDef.scene + ' · ' + mDef.label;
 
     var modelName = (pData.models && pData.models[objId]) || objInfo.model || '';
+    var sampleText = 'n=' + (cObj ? cObj.n : 0);
+    if (metricId === 'availability' && cObj) {
+      var sampleParts = [];
+      if (typeof cObj.ok === 'number' && cObj.failed > 0) {
+        sampleParts.push('成功 ' + cObj.ok + ' / 失败 ' + cObj.failed);
+      }
+      if (typeof cObj.data_quality === 'number' && cObj.data_quality > 0) {
+        sampleParts.push('无效 ' + cObj.data_quality);
+      }
+      if (typeof cObj.skipped === 'number' && cObj.skipped > 0) {
+        sampleParts.push('跳过 ' + cObj.skipped);
+      }
+      if (sampleParts.length) {
+        sampleText += '（' + sampleParts.join(' · ') + '）';
+      }
+    }
+
+    var extraRows = buildDetailExtras(metricId, objMetrics, cObj);
+    var extraHtml = '';
+    if (extraRows.length) {
+      extraHtml = '<div class="dlg-sep"></div>' + extraRows.map(function (row) {
+        return '<div class="dlg-k">' + esc(row.k) + '</div><div class="dlg-v' + (row.cls ? ' ' + row.cls : '') + '">' + esc(row.v) + '</div>';
+      }).join('');
+    }
 
     var bodyHtml = '<div class="dlg-kv">' +
       '<div class="dlg-k">对象</div><div class="dlg-v">' + esc(objInfo.name) + '</div>' +
       (modelName ? '<div class="dlg-k">模型</div><div class="dlg-v">' + esc(modelName) + '</div>' : '') +
       '<div class="dlg-k">结果</div><div class="dlg-v">' + esc(formatVal(cObj, mDef.unit)) + '</div>' +
-      '<div class="dlg-k">样本</div><div class="dlg-v">n=' + esc(cObj ? cObj.n : 0) + '</div>' +
+      '<div class="dlg-k">样本</div><div class="dlg-v">' + esc(sampleText) + '</div>' +
       '<div class="dlg-k">批次</div><div class="dlg-v">' + esc(pData.batch_id) + '</div>' +
       (issueHref ? '<div class="dlg-k">发布单</div><div class="dlg-v"><a href="' + esc(issueHref) + '" target="_blank" rel="noopener">xrobotd#' + esc(r.issue_number) + ' ↗</a></div>' : '') +
-      (cObj && cObj.reason ? '<div class="dlg-k">说明</div><div class="dlg-v" style="color:var(--amber)">' + esc(cObj.reason) + '</div>' : '') +
+      (cObj && cObj.reason ? '<div class="dlg-k">说明</div><div class="dlg-v dlg-warn">' + esc(cObj.reason) + '</div>' : '') +
+      extraHtml +
     '</div>';
     if (bodyEl) bodyEl.innerHTML = bodyHtml;
     if (linkEl) {

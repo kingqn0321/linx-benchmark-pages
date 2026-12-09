@@ -1,9 +1,19 @@
 {
   "schema_version": "benchmark-pages-v1",
-  "generated_at": "2026-12-09T06:48:08Z",
+  "generated_at": "2026-12-09T09:17:41Z",
   "environment": "production",
   "protocol": "realtime",
   "metric_defs": [
+    {
+      "id": "availability",
+      "scene": "总览",
+      "label": "场景可用率",
+      "unit": "%",
+      "dir": "higher",
+      "role": "primary",
+      "threshold_abs": 1,
+      "threshold_rel": 0.0
+    },
     {
       "id": "connect_ms",
       "scene": "连接",
@@ -31,7 +41,6 @@
       "unit": "ms",
       "dir": "lower",
       "role": "primary",
-      "has_sub": true,
       "threshold_abs": 60,
       "threshold_rel": 0.1
     },
@@ -46,13 +55,23 @@
       "threshold_rel": 0.1
     },
     {
+      "id": "turn_response",
+      "scene": "正常接话",
+      "label": "接话率",
+      "short_label": "正常接话 · 接话率",
+      "unit": "%",
+      "dir": "higher",
+      "role": "secondary",
+      "threshold_abs": 5,
+      "threshold_rel": 0.0
+    },
+    {
       "id": "barge_confirm_ms",
       "scene": "插话打断",
       "label": "打断延迟",
       "unit": "ms",
       "dir": "lower",
       "role": "primary",
-      "has_sub": true,
       "threshold_abs": 60,
       "threshold_rel": 0.1
     },
@@ -96,7 +115,6 @@
       "unit": "%",
       "dir": "lower",
       "role": "primary",
-      "has_sub": true,
       "threshold_abs": 5,
       "threshold_rel": 0.0
     },
@@ -119,7 +137,6 @@
       "unit": "%",
       "dir": "lower",
       "role": "primary",
-      "has_sub": true,
       "threshold_abs": 5,
       "threshold_rel": 0.0
     },
@@ -206,6 +223,13 @@
         },
         "metrics": {
           "linxd_rtc": {
+            "availability": {
+              "val": 100,
+              "n": 30,
+              "ok": 30,
+              "failed": 0,
+              "status": "ok"
+            },
             "connect_ms": {
               "val": 338,
               "n": 3,
@@ -219,22 +243,35 @@
             "e2e_ms": {
               "val": 1972,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "endpoint_ms": 832
             },
             "ttfa_ms": {
               "val": 1140,
               "n": 3,
               "status": "ok"
             },
+            "turn_response": {
+              "val": 100,
+              "n": 3,
+              "ok": 3,
+              "status": "ok"
+            },
             "barge_confirm_ms": {
               "val": 169,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "followup": {
+                "val": 100,
+                "ok": 3,
+                "n": 3
+              }
             },
             "barge_success": {
               "val": 100,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "ok": 3
             },
             "pause_takeover": {
               "val": 0,
@@ -254,7 +291,19 @@
             "bg_speech_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             },
             "bg_noise_fi": {
               "val": 0,
@@ -264,10 +313,29 @@
             "bg_noise_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             }
           },
           "linxd_ws": {
+            "availability": {
+              "val": 100,
+              "n": 30,
+              "ok": 30,
+              "failed": 0,
+              "status": "ok"
+            },
             "connect_ms": {
               "val": 112,
               "n": 3,
@@ -281,22 +349,35 @@
             "e2e_ms": {
               "val": 1452,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "endpoint_ms": 707
             },
             "ttfa_ms": {
               "val": 745,
               "n": 3,
               "status": "ok"
             },
+            "turn_response": {
+              "val": 100,
+              "n": 3,
+              "ok": 3,
+              "status": "ok"
+            },
             "barge_confirm_ms": {
               "val": 96,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "followup": {
+                "val": 100,
+                "ok": 3,
+                "n": 3
+              }
             },
             "barge_success": {
               "val": 100,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "ok": 3
             },
             "pause_takeover": {
               "val": 0,
@@ -316,7 +397,19 @@
             "bg_speech_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             },
             "bg_noise_fi": {
               "val": 0,
@@ -326,10 +419,29 @@
             "bg_noise_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             }
           },
           "qwen_rtc": {
+            "availability": {
+              "val": 100,
+              "n": 30,
+              "ok": 30,
+              "failed": 0,
+              "status": "ok"
+            },
             "connect_ms": {
               "val": 310,
               "n": 3,
@@ -343,22 +455,35 @@
             "e2e_ms": {
               "val": 1302,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "endpoint_ms": 839
             },
             "ttfa_ms": {
               "val": 462,
               "n": 3,
               "status": "ok"
             },
+            "turn_response": {
+              "val": 100,
+              "n": 3,
+              "ok": 3,
+              "status": "ok"
+            },
             "barge_confirm_ms": {
               "val": 780,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "followup": {
+                "val": 100,
+                "ok": 3,
+                "n": 3
+              }
             },
             "barge_success": {
               "val": 100,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "ok": 3
             },
             "pause_takeover": {
               "val": 0,
@@ -378,7 +503,19 @@
             "bg_speech_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             },
             "bg_noise_fi": {
               "val": 0,
@@ -388,10 +525,29 @@
             "bg_noise_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             }
           },
           "qwen_ws": {
+            "availability": {
+              "val": 100,
+              "n": 30,
+              "ok": 30,
+              "failed": 0,
+              "status": "ok"
+            },
             "connect_ms": {
               "val": 59,
               "n": 3,
@@ -405,22 +561,35 @@
             "e2e_ms": {
               "val": 896,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "endpoint_ms": 531
             },
             "ttfa_ms": {
               "val": 365,
               "n": 3,
               "status": "ok"
             },
+            "turn_response": {
+              "val": 100,
+              "n": 3,
+              "ok": 3,
+              "status": "ok"
+            },
             "barge_confirm_ms": {
               "val": 259,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "followup": {
+                "val": 100,
+                "ok": 3,
+                "n": 3
+              }
             },
             "barge_success": {
               "val": 100,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "ok": 3
             },
             "pause_takeover": {
               "val": 0,
@@ -440,7 +609,19 @@
             "bg_speech_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             },
             "bg_noise_fi": {
               "val": 0,
@@ -450,10 +631,30 @@
             "bg_noise_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             }
           },
           "doubao_ws": {
+            "availability": {
+              "val": 100,
+              "n": 27,
+              "ok": 27,
+              "failed": 0,
+              "status": "ok",
+              "skipped": 3
+            },
             "connect_ms": {
               "val": 194,
               "n": 3,
@@ -468,22 +669,35 @@
             "e2e_ms": {
               "val": 1108,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "endpoint_ms": 759
             },
             "ttfa_ms": {
               "val": 349,
               "n": 3,
               "status": "ok"
             },
+            "turn_response": {
+              "val": 100,
+              "n": 3,
+              "ok": 3,
+              "status": "ok"
+            },
             "barge_confirm_ms": {
               "val": 1022,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "followup": {
+                "val": 100,
+                "ok": 3,
+                "n": 3
+              }
             },
             "barge_success": {
               "val": 100,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "ok": 3
             },
             "pause_takeover": {
               "val": 0,
@@ -503,7 +717,19 @@
             "bg_speech_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             },
             "bg_noise_fi": {
               "val": 0,
@@ -513,7 +739,19 @@
             "bg_noise_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             }
           }
         },
@@ -593,6 +831,23 @@
         },
         "metrics": {
           "linxd_rtc": {
+            "availability": {
+              "val": 96.7,
+              "n": 30,
+              "ok": 29,
+              "failed": 1,
+              "status": "ok",
+              "failures": [
+                {
+                  "scene": "停顿",
+                  "failed": 1,
+                  "total": 3,
+                  "errors": [
+                    "scenario_failed"
+                  ]
+                }
+              ]
+            },
             "connect_ms": {
               "val": 337,
               "n": 3,
@@ -606,22 +861,35 @@
             "e2e_ms": {
               "val": 2122,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "endpoint_ms": 835
             },
             "ttfa_ms": {
               "val": 1287,
               "n": 3,
               "status": "ok"
             },
+            "turn_response": {
+              "val": 100,
+              "n": 3,
+              "ok": 3,
+              "status": "ok"
+            },
             "barge_confirm_ms": {
               "val": 168,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "followup": {
+                "val": 100,
+                "ok": 3,
+                "n": 3
+              }
             },
             "barge_success": {
               "val": 100,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "ok": 3
             },
             "pause_takeover": {
               "val": 0,
@@ -641,7 +909,19 @@
             "bg_speech_fr": {
               "val": 16.7,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 33.3,
+                  "hit": 1,
+                  "n": 3
+                }
+              }
             },
             "bg_noise_fi": {
               "val": 0,
@@ -651,10 +931,29 @@
             "bg_noise_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             }
           },
           "linxd_ws": {
+            "availability": {
+              "val": 100,
+              "n": 30,
+              "ok": 30,
+              "failed": 0,
+              "status": "ok"
+            },
             "connect_ms": {
               "val": 133,
               "n": 3,
@@ -668,22 +967,35 @@
             "e2e_ms": {
               "val": 2529,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "endpoint_ms": 705
             },
             "ttfa_ms": {
               "val": 1823,
               "n": 3,
               "status": "ok"
             },
+            "turn_response": {
+              "val": 100,
+              "n": 3,
+              "ok": 3,
+              "status": "ok"
+            },
             "barge_confirm_ms": {
               "val": 96,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "followup": {
+                "val": 100,
+                "ok": 3,
+                "n": 3
+              }
             },
             "barge_success": {
               "val": 100,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "ok": 3
             },
             "pause_takeover": {
               "val": 0,
@@ -703,7 +1015,19 @@
             "bg_speech_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             },
             "bg_noise_fi": {
               "val": 0,
@@ -713,10 +1037,29 @@
             "bg_noise_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             }
           },
           "qwen_rtc": {
+            "availability": {
+              "val": 100,
+              "n": 30,
+              "ok": 30,
+              "failed": 0,
+              "status": "ok"
+            },
             "connect_ms": {
               "val": 337,
               "n": 3,
@@ -730,22 +1073,35 @@
             "e2e_ms": {
               "val": 1311,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "endpoint_ms": 846
             },
             "ttfa_ms": {
               "val": 465,
               "n": 3,
               "status": "ok"
             },
+            "turn_response": {
+              "val": 100,
+              "n": 3,
+              "ok": 3,
+              "status": "ok"
+            },
             "barge_confirm_ms": {
               "val": 713,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "followup": {
+                "val": 100,
+                "ok": 3,
+                "n": 3
+              }
             },
             "barge_success": {
               "val": 100,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "ok": 3
             },
             "pause_takeover": {
               "val": 0,
@@ -765,7 +1121,19 @@
             "bg_speech_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             },
             "bg_noise_fi": {
               "val": 0,
@@ -775,10 +1143,29 @@
             "bg_noise_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             }
           },
           "qwen_ws": {
+            "availability": {
+              "val": 100,
+              "n": 30,
+              "ok": 30,
+              "failed": 0,
+              "status": "ok"
+            },
             "connect_ms": {
               "val": 75,
               "n": 3,
@@ -792,22 +1179,35 @@
             "e2e_ms": {
               "val": 907,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "endpoint_ms": 533
             },
             "ttfa_ms": {
               "val": 374,
               "n": 3,
               "status": "ok"
             },
+            "turn_response": {
+              "val": 100,
+              "n": 3,
+              "ok": 3,
+              "status": "ok"
+            },
             "barge_confirm_ms": {
               "val": 257,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "followup": {
+                "val": 100,
+                "ok": 3,
+                "n": 3
+              }
             },
             "barge_success": {
               "val": 100,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "ok": 3
             },
             "pause_takeover": {
               "val": 0,
@@ -827,7 +1227,19 @@
             "bg_speech_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             },
             "bg_noise_fi": {
               "val": 0,
@@ -837,10 +1249,30 @@
             "bg_noise_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             }
           },
           "doubao_ws": {
+            "availability": {
+              "val": 100,
+              "n": 27,
+              "ok": 27,
+              "failed": 0,
+              "status": "ok",
+              "skipped": 3
+            },
             "connect_ms": {
               "val": 194,
               "n": 3,
@@ -855,22 +1287,35 @@
             "e2e_ms": {
               "val": 1217,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "endpoint_ms": 783
             },
             "ttfa_ms": {
               "val": 433,
               "n": 3,
               "status": "ok"
             },
+            "turn_response": {
+              "val": 100,
+              "n": 3,
+              "ok": 3,
+              "status": "ok"
+            },
             "barge_confirm_ms": {
               "val": 1090,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "followup": {
+                "val": 100,
+                "ok": 3,
+                "n": 3
+              }
             },
             "barge_success": {
               "val": 100,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "ok": 3
             },
             "pause_takeover": {
               "val": 0,
@@ -890,7 +1335,19 @@
             "bg_speech_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             },
             "bg_noise_fi": {
               "val": 0,
@@ -900,7 +1357,19 @@
             "bg_noise_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             }
           }
         },
@@ -980,6 +1449,13 @@
         },
         "metrics": {
           "linxd_rtc": {
+            "availability": {
+              "val": 100,
+              "n": 30,
+              "ok": 30,
+              "failed": 0,
+              "status": "ok"
+            },
             "connect_ms": {
               "val": 338,
               "n": 3,
@@ -993,22 +1469,35 @@
             "e2e_ms": {
               "val": 1993,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "endpoint_ms": 838
             },
             "ttfa_ms": {
               "val": 1154,
               "n": 3,
               "status": "ok"
             },
+            "turn_response": {
+              "val": 100,
+              "n": 3,
+              "ok": 3,
+              "status": "ok"
+            },
             "barge_confirm_ms": {
               "val": 164,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "followup": {
+                "val": 100,
+                "ok": 3,
+                "n": 3
+              }
             },
             "barge_success": {
               "val": 100,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "ok": 3
             },
             "pause_takeover": {
               "val": 0,
@@ -1028,7 +1517,19 @@
             "bg_speech_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             },
             "bg_noise_fi": {
               "val": 0,
@@ -1038,10 +1539,29 @@
             "bg_noise_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             }
           },
           "linxd_ws": {
+            "availability": {
+              "val": 100,
+              "n": 30,
+              "ok": 30,
+              "failed": 0,
+              "status": "ok"
+            },
             "connect_ms": {
               "val": 141,
               "n": 3,
@@ -1055,22 +1575,35 @@
             "e2e_ms": {
               "val": 1596,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "endpoint_ms": 704
             },
             "ttfa_ms": {
               "val": 891,
               "n": 3,
               "status": "ok"
             },
+            "turn_response": {
+              "val": 100,
+              "n": 3,
+              "ok": 3,
+              "status": "ok"
+            },
             "barge_confirm_ms": {
               "val": 94,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "followup": {
+                "val": 100,
+                "ok": 3,
+                "n": 3
+              }
             },
             "barge_success": {
               "val": 100,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "ok": 3
             },
             "pause_takeover": {
               "val": 0,
@@ -1090,7 +1623,19 @@
             "bg_speech_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             },
             "bg_noise_fi": {
               "val": 0,
@@ -1100,10 +1645,29 @@
             "bg_noise_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             }
           },
           "qwen_rtc": {
+            "availability": {
+              "val": 100,
+              "n": 30,
+              "ok": 30,
+              "failed": 0,
+              "status": "ok"
+            },
             "connect_ms": {
               "val": 318,
               "n": 3,
@@ -1117,22 +1681,35 @@
             "e2e_ms": {
               "val": 1329,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "endpoint_ms": 852
             },
             "ttfa_ms": {
               "val": 476,
               "n": 3,
               "status": "ok"
             },
+            "turn_response": {
+              "val": 100,
+              "n": 3,
+              "ok": 3,
+              "status": "ok"
+            },
             "barge_confirm_ms": {
               "val": 707,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "followup": {
+                "val": 100,
+                "ok": 3,
+                "n": 3
+              }
             },
             "barge_success": {
               "val": 100,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "ok": 3
             },
             "pause_takeover": {
               "val": 0,
@@ -1152,7 +1729,19 @@
             "bg_speech_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             },
             "bg_noise_fi": {
               "val": 0,
@@ -1162,10 +1751,29 @@
             "bg_noise_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             }
           },
           "qwen_ws": {
+            "availability": {
+              "val": 100,
+              "n": 30,
+              "ok": 30,
+              "failed": 0,
+              "status": "ok"
+            },
             "connect_ms": {
               "val": 58,
               "n": 3,
@@ -1179,22 +1787,35 @@
             "e2e_ms": {
               "val": 898,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "endpoint_ms": 531
             },
             "ttfa_ms": {
               "val": 367,
               "n": 3,
               "status": "ok"
             },
+            "turn_response": {
+              "val": 100,
+              "n": 3,
+              "ok": 3,
+              "status": "ok"
+            },
             "barge_confirm_ms": {
               "val": 265,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "followup": {
+                "val": 100,
+                "ok": 3,
+                "n": 3
+              }
             },
             "barge_success": {
               "val": 100,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "ok": 3
             },
             "pause_takeover": {
               "val": 0,
@@ -1214,7 +1835,19 @@
             "bg_speech_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             },
             "bg_noise_fi": {
               "val": 0,
@@ -1224,10 +1857,30 @@
             "bg_noise_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             }
           },
           "doubao_ws": {
+            "availability": {
+              "val": 100,
+              "n": 27,
+              "ok": 27,
+              "failed": 0,
+              "status": "ok",
+              "skipped": 3
+            },
             "connect_ms": {
               "val": 218,
               "n": 3,
@@ -1242,22 +1895,35 @@
             "e2e_ms": {
               "val": 1148,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "endpoint_ms": 740
             },
             "ttfa_ms": {
               "val": 407,
               "n": 3,
               "status": "ok"
             },
+            "turn_response": {
+              "val": 100,
+              "n": 3,
+              "ok": 3,
+              "status": "ok"
+            },
             "barge_confirm_ms": {
               "val": 849,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "followup": {
+                "val": 100,
+                "ok": 3,
+                "n": 3
+              }
             },
             "barge_success": {
               "val": 100,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "ok": 3
             },
             "pause_takeover": {
               "val": 0,
@@ -1277,7 +1943,19 @@
             "bg_speech_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             },
             "bg_noise_fi": {
               "val": 0,
@@ -1287,7 +1965,19 @@
             "bg_noise_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             }
           }
         },
@@ -1367,6 +2057,13 @@
         },
         "metrics": {
           "linxd_rtc": {
+            "availability": {
+              "val": 100,
+              "n": 30,
+              "ok": 30,
+              "failed": 0,
+              "status": "ok"
+            },
             "connect_ms": {
               "val": 342,
               "n": 3,
@@ -1380,22 +2077,35 @@
             "e2e_ms": {
               "val": 2098,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "endpoint_ms": 837
             },
             "ttfa_ms": {
               "val": 1261,
               "n": 3,
               "status": "ok"
             },
+            "turn_response": {
+              "val": 100,
+              "n": 3,
+              "ok": 3,
+              "status": "ok"
+            },
             "barge_confirm_ms": {
               "val": 167,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "followup": {
+                "val": 100,
+                "ok": 3,
+                "n": 3
+              }
             },
             "barge_success": {
               "val": 100,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "ok": 3
             },
             "pause_takeover": {
               "val": 0,
@@ -1415,7 +2125,19 @@
             "bg_speech_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             },
             "bg_noise_fi": {
               "val": 0,
@@ -1425,10 +2147,29 @@
             "bg_noise_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             }
           },
           "linxd_ws": {
+            "availability": {
+              "val": 100,
+              "n": 30,
+              "ok": 30,
+              "failed": 0,
+              "status": "ok"
+            },
             "connect_ms": {
               "val": 123,
               "n": 3,
@@ -1442,22 +2183,35 @@
             "e2e_ms": {
               "val": 1507,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "endpoint_ms": 706
             },
             "ttfa_ms": {
               "val": 800,
               "n": 3,
               "status": "ok"
             },
+            "turn_response": {
+              "val": 100,
+              "n": 3,
+              "ok": 3,
+              "status": "ok"
+            },
             "barge_confirm_ms": {
               "val": 96,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "followup": {
+                "val": 100,
+                "ok": 3,
+                "n": 3
+              }
             },
             "barge_success": {
               "val": 100,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "ok": 3
             },
             "pause_takeover": {
               "val": 0,
@@ -1477,7 +2231,19 @@
             "bg_speech_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             },
             "bg_noise_fi": {
               "val": 0,
@@ -1487,10 +2253,29 @@
             "bg_noise_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             }
           },
           "qwen_rtc": {
+            "availability": {
+              "val": 100,
+              "n": 30,
+              "ok": 30,
+              "failed": 0,
+              "status": "ok"
+            },
             "connect_ms": {
               "val": 322,
               "n": 3,
@@ -1504,22 +2289,35 @@
             "e2e_ms": {
               "val": 1287,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "endpoint_ms": 843
             },
             "ttfa_ms": {
               "val": 443,
               "n": 3,
               "status": "ok"
             },
+            "turn_response": {
+              "val": 100,
+              "n": 3,
+              "ok": 3,
+              "status": "ok"
+            },
             "barge_confirm_ms": {
               "val": 706,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "followup": {
+                "val": 100,
+                "ok": 3,
+                "n": 3
+              }
             },
             "barge_success": {
               "val": 100,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "ok": 3
             },
             "pause_takeover": {
               "val": 0,
@@ -1539,7 +2337,19 @@
             "bg_speech_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             },
             "bg_noise_fi": {
               "val": 0,
@@ -1549,10 +2359,29 @@
             "bg_noise_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             }
           },
           "qwen_ws": {
+            "availability": {
+              "val": 100,
+              "n": 30,
+              "ok": 30,
+              "failed": 0,
+              "status": "ok"
+            },
             "connect_ms": {
               "val": 61,
               "n": 3,
@@ -1566,22 +2395,35 @@
             "e2e_ms": {
               "val": 896,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "endpoint_ms": 528
             },
             "ttfa_ms": {
               "val": 367,
               "n": 3,
               "status": "ok"
             },
+            "turn_response": {
+              "val": 100,
+              "n": 3,
+              "ok": 3,
+              "status": "ok"
+            },
             "barge_confirm_ms": {
               "val": 256,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "followup": {
+                "val": 100,
+                "ok": 3,
+                "n": 3
+              }
             },
             "barge_success": {
               "val": 100,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "ok": 3
             },
             "pause_takeover": {
               "val": 0,
@@ -1601,7 +2443,19 @@
             "bg_speech_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             },
             "bg_noise_fi": {
               "val": 0,
@@ -1611,10 +2465,30 @@
             "bg_noise_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             }
           },
           "doubao_ws": {
+            "availability": {
+              "val": 100,
+              "n": 27,
+              "ok": 27,
+              "failed": 0,
+              "status": "ok",
+              "skipped": 3
+            },
             "connect_ms": {
               "val": 145,
               "n": 3,
@@ -1629,22 +2503,35 @@
             "e2e_ms": {
               "val": 1191,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "endpoint_ms": 762
             },
             "ttfa_ms": {
               "val": 429,
               "n": 3,
               "status": "ok"
             },
+            "turn_response": {
+              "val": 100,
+              "n": 3,
+              "ok": 3,
+              "status": "ok"
+            },
             "barge_confirm_ms": {
               "val": 1015,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "followup": {
+                "val": 100,
+                "ok": 3,
+                "n": 3
+              }
             },
             "barge_success": {
               "val": 100,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "ok": 3
             },
             "pause_takeover": {
               "val": 0,
@@ -1664,7 +2551,19 @@
             "bg_speech_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             },
             "bg_noise_fi": {
               "val": 0,
@@ -1674,7 +2573,19 @@
             "bg_noise_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             }
           }
         },
@@ -1754,6 +2665,13 @@
         },
         "metrics": {
           "linxd_rtc": {
+            "availability": {
+              "val": 100,
+              "n": 30,
+              "ok": 30,
+              "failed": 0,
+              "status": "ok"
+            },
             "connect_ms": {
               "val": 340,
               "n": 3,
@@ -1767,22 +2685,35 @@
             "e2e_ms": {
               "val": 2125,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "endpoint_ms": 837
             },
             "ttfa_ms": {
               "val": 1287,
               "n": 3,
               "status": "ok"
             },
+            "turn_response": {
+              "val": 100,
+              "n": 3,
+              "ok": 3,
+              "status": "ok"
+            },
             "barge_confirm_ms": {
               "val": 165,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "followup": {
+                "val": 100,
+                "ok": 3,
+                "n": 3
+              }
             },
             "barge_success": {
               "val": 100,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "ok": 3
             },
             "pause_takeover": {
               "val": 0,
@@ -1802,7 +2733,19 @@
             "bg_speech_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             },
             "bg_noise_fi": {
               "val": 0,
@@ -1812,10 +2755,29 @@
             "bg_noise_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             }
           },
           "linxd_ws": {
+            "availability": {
+              "val": 100,
+              "n": 30,
+              "ok": 30,
+              "failed": 0,
+              "status": "ok"
+            },
             "connect_ms": {
               "val": 144,
               "n": 3,
@@ -1829,22 +2791,35 @@
             "e2e_ms": {
               "val": 1521,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "endpoint_ms": 704
             },
             "ttfa_ms": {
               "val": 816,
               "n": 3,
               "status": "ok"
             },
+            "turn_response": {
+              "val": 100,
+              "n": 3,
+              "ok": 3,
+              "status": "ok"
+            },
             "barge_confirm_ms": {
               "val": 96,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "followup": {
+                "val": 100,
+                "ok": 3,
+                "n": 3
+              }
             },
             "barge_success": {
               "val": 100,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "ok": 3
             },
             "pause_takeover": {
               "val": 0,
@@ -1864,7 +2839,19 @@
             "bg_speech_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             },
             "bg_noise_fi": {
               "val": 0,
@@ -1874,10 +2861,29 @@
             "bg_noise_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             }
           },
           "qwen_rtc": {
+            "availability": {
+              "val": 100,
+              "n": 30,
+              "ok": 30,
+              "failed": 0,
+              "status": "ok"
+            },
             "connect_ms": {
               "val": 319,
               "n": 3,
@@ -1891,22 +2897,35 @@
             "e2e_ms": {
               "val": 1311,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "endpoint_ms": 845
             },
             "ttfa_ms": {
               "val": 465,
               "n": 3,
               "status": "ok"
             },
+            "turn_response": {
+              "val": 100,
+              "n": 3,
+              "ok": 3,
+              "status": "ok"
+            },
             "barge_confirm_ms": {
               "val": 727,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "followup": {
+                "val": 100,
+                "ok": 3,
+                "n": 3
+              }
             },
             "barge_success": {
               "val": 100,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "ok": 3
             },
             "pause_takeover": {
               "val": 0,
@@ -1926,7 +2945,19 @@
             "bg_speech_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             },
             "bg_noise_fi": {
               "val": 0,
@@ -1936,10 +2967,29 @@
             "bg_noise_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             }
           },
           "qwen_ws": {
+            "availability": {
+              "val": 100,
+              "n": 30,
+              "ok": 30,
+              "failed": 0,
+              "status": "ok"
+            },
             "connect_ms": {
               "val": 56,
               "n": 3,
@@ -1953,22 +3003,35 @@
             "e2e_ms": {
               "val": 908,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "endpoint_ms": 531
             },
             "ttfa_ms": {
               "val": 376,
               "n": 3,
               "status": "ok"
             },
+            "turn_response": {
+              "val": 100,
+              "n": 3,
+              "ok": 3,
+              "status": "ok"
+            },
             "barge_confirm_ms": {
               "val": 261,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "followup": {
+                "val": 100,
+                "ok": 3,
+                "n": 3
+              }
             },
             "barge_success": {
               "val": 100,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "ok": 3
             },
             "pause_takeover": {
               "val": 0,
@@ -1988,7 +3051,19 @@
             "bg_speech_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             },
             "bg_noise_fi": {
               "val": 0,
@@ -1998,10 +3073,40 @@
             "bg_noise_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             }
           },
           "doubao_ws": {
+            "availability": {
+              "val": 96.3,
+              "n": 27,
+              "ok": 26,
+              "failed": 1,
+              "status": "ok",
+              "skipped": 3,
+              "failures": [
+                {
+                  "scene": "连接",
+                  "failed": 1,
+                  "total": 3,
+                  "errors": [
+                    "scenario_failed"
+                  ]
+                }
+              ]
+            },
             "connect_ms": {
               "val": 164,
               "n": 2,
@@ -2016,22 +3121,35 @@
             "e2e_ms": {
               "val": 1352,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "endpoint_ms": 791
             },
             "ttfa_ms": {
               "val": 561,
               "n": 3,
               "status": "ok"
             },
+            "turn_response": {
+              "val": 100,
+              "n": 3,
+              "ok": 3,
+              "status": "ok"
+            },
             "barge_confirm_ms": {
               "val": 1008,
               "n": 2,
-              "status": "ok"
+              "status": "ok",
+              "followup": {
+                "val": 100,
+                "ok": 3,
+                "n": 3
+              }
             },
             "barge_success": {
               "val": 66.7,
               "n": 3,
-              "status": "ok"
+              "status": "ok",
+              "ok": 2
             },
             "pause_takeover": {
               "val": 0,
@@ -2051,7 +3169,19 @@
             "bg_speech_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             },
             "bg_noise_fi": {
               "val": 0,
@@ -2061,7 +3191,19 @@
             "bg_noise_fr": {
               "val": 0,
               "n": 6,
-              "status": "ok"
+              "status": "ok",
+              "stages": {
+                "mix": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                },
+                "inject": {
+                  "val": 0,
+                  "hit": 0,
+                  "n": 3
+                }
+              }
             }
           }
         },

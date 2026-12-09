@@ -8,10 +8,12 @@
 
 | 指标 | 灵矽 WS | 小智官方 WS | 小智官方 MQTT |
 | --- | ---: | ---: | ---: |
+| 场景可用率 | 100% | 100% | 100% |
 | 连接延迟 | 120 ms (+10ms) | 215 ms | 326 ms |
 | 文本首音 | 769 ms (🟢 -195ms) | 961 ms | 585 ms |
 | 端到端首音 | 1514 ms (+35ms) | 939 ms | 1161 ms |
 | ↳ TTFA | 909 ms (+44ms) | 370 ms | 587 ms |
+| ↳ 接话率 | 100% | 100% | 100% |
 | 打断延迟 | 460 ms (+7ms) | 535 ms | 526 ms |
 | ↳ 打断成功率 | 100% | 100% | 100% |
 | 停顿 · 抢话率 | 0% | 0% | 0% |
@@ -26,10 +28,12 @@
 
 | 指标 | [`v0.11.99`](https://e-bench.qiniu.io/benchmarks/80857c5a-e130-5c78-86d1-dd113e6880b1/report) | [`v0.11.100`](https://e-bench.qiniu.io/benchmarks/efecba0a-3389-5b15-9869-9909574c8c9d/report) | [`v0.12.0`](https://e-bench.qiniu.io/benchmarks/19a738b0-ded9-58a5-9a9f-724517ffaa4c/report) | [`v0.12.1`](https://e-bench.qiniu.io/benchmarks/38d8fad7-6ff6-5b42-958a-1d4dbb3a8d32/report) | [`v0.12.2`](https://e-bench.qiniu.io/benchmarks/787ab64e-f3be-56e9-a57c-e4e1236c948d/report) |
 | --- | ---: | ---: | ---: | ---: | ---: |
+| 场景可用率 | 100% | 96.7% | 100% | 100% | 100% |
 | 连接延迟 | 130 ms | 99 ms | 105 ms | 110 ms | 120 ms |
 | 文本首音 | 898 ms | 869 ms | 671 ms | 964 ms | 769 ms |
 | 端到端首音 | 1296 ms | 1248 ms | 1311 ms | 1479 ms | 1514 ms |
 | ↳ TTFA | 702 ms | 658 ms | 733 ms | 865 ms | 909 ms |
+| ↳ 接话率 | 100% | 100% | 100% | 100% | 100% |
 | 打断延迟 | 542 ms | 456 ms | 460 ms | 453 ms | 460 ms |
 | ↳ 打断成功率 | 100% | 100% | 66.7% | 100% | 100% |
 | 停顿 · 抢话率 | 0% | 0% | 0% | 0% | 0% |
@@ -51,10 +55,12 @@
 
 | 指标 | 灵矽 WebRTC | 灵矽 WS | 豆包 WS | 千问 WebRTC | 千问 WS |
 | --- | ---: | ---: | ---: | ---: | ---: |
+| 场景可用率 | 100% | 100% | 96.3% | 100% | 100% |
 | 连接延迟 | 340 ms (-2ms) | 144 ms (+21ms) | 164 ms | 319 ms | 56 ms |
 | TTFT | 332 ms (+24ms) | 232 ms (🟢 -60ms) | N/A | 230 ms | 209 ms |
 | 端到端首音 | 2125 ms (+27ms) | 1521 ms (+14ms) | 1352 ms | 1311 ms | 908 ms |
 | ↳ TTFA | 1287 ms (+26ms) | 816 ms (+16ms) | 561 ms | 465 ms | 376 ms |
+| ↳ 接话率 | 100% | 100% | 100% | 100% | 100% |
 | 打断延迟 | 165 ms (-2ms) | 96 ms | 1008 ms | 727 ms | 261 ms |
 | ↳ 打断成功率 | 100% | 100% | 66.7% | 100% | 100% |
 | 停顿 · 抢话率 | 0% | 0% | 0% | 0% | 0% |
@@ -71,10 +77,12 @@
 
 | 指标 | [`v0.11.99`](https://e-bench.qiniu.io/benchmarks/a5d3b75a-5616-50e6-bc56-18b456e29cee/report) | [`v0.11.100`](https://e-bench.qiniu.io/benchmarks/26225142-3963-5ae7-9cfe-82a3322307ad/report) | [`v0.12.0`](https://e-bench.qiniu.io/benchmarks/d18f0740-8b42-5385-8095-d2662471fd66/report) | [`v0.12.1`](https://e-bench.qiniu.io/benchmarks/aacd73c8-fca2-59a0-945c-34e3bef24a02/report) | [`v0.12.2`](https://e-bench.qiniu.io/benchmarks/be2ccfa2-bd02-53d2-a6d8-92bc14945455/report) |
 | --- | ---: | ---: | ---: | ---: | ---: |
+| 场景可用率 | 100% | 96.7% | 100% | 100% | 100% |
 | 连接延迟 | 338 ms | 337 ms | 338 ms | 342 ms | 340 ms |
 | TTFT | 314 ms | 252 ms | 341 ms | 308 ms | 332 ms |
 | 端到端首音 | 1972 ms | 2122 ms | 1993 ms | 2098 ms | 2125 ms |
 | ↳ TTFA | 1140 ms | 1287 ms | 1154 ms | 1261 ms | 1287 ms |
+| ↳ 接话率 | 100% | 100% | 100% | 100% | 100% |
 | 打断延迟 | 169 ms | 168 ms | 164 ms | 167 ms | 165 ms |
 | ↳ 打断成功率 | 100% | 100% | 100% | 100% | 100% |
 | 停顿 · 抢话率 | 0% | 0% | 0% | 0% | 0% |
@@ -88,10 +96,12 @@
 
 | 指标 | [`v0.11.99`](https://e-bench.qiniu.io/benchmarks/a5d3b75a-5616-50e6-bc56-18b456e29cee/report) | [`v0.11.100`](https://e-bench.qiniu.io/benchmarks/26225142-3963-5ae7-9cfe-82a3322307ad/report) | [`v0.12.0`](https://e-bench.qiniu.io/benchmarks/d18f0740-8b42-5385-8095-d2662471fd66/report) | [`v0.12.1`](https://e-bench.qiniu.io/benchmarks/aacd73c8-fca2-59a0-945c-34e3bef24a02/report) | [`v0.12.2`](https://e-bench.qiniu.io/benchmarks/be2ccfa2-bd02-53d2-a6d8-92bc14945455/report) |
 | --- | ---: | ---: | ---: | ---: | ---: |
+| 场景可用率 | 100% | 100% | 100% | 100% | 100% |
 | 连接延迟 | 112 ms | 133 ms | 141 ms | 123 ms | 144 ms |
 | TTFT | 289 ms | 360 ms | 589 ms | 292 ms | 232 ms |
 | 端到端首音 | 1452 ms | 2529 ms | 1596 ms | 1507 ms | 1521 ms |
 | ↳ TTFA | 745 ms | 1823 ms | 891 ms | 800 ms | 816 ms |
+| ↳ 接话率 | 100% | 100% | 100% | 100% | 100% |
 | 打断延迟 | 96 ms | 96 ms | 94 ms | 96 ms | 96 ms |
 | ↳ 打断成功率 | 100% | 100% | 100% | 100% | 100% |
 | 停顿 · 抢话率 | 0% | 0% | 0% | 0% | 0% |
@@ -119,4 +129,4 @@
 
 ---
 
-<sub>🟢/🔴 表示较上版显著变化（延迟 ≥10% 且超阈值，比率 ≥5pp） · 环境：`production` · 共 `5` 个发布版本 · 更新于 `2026-12-09 14:48:08 UTC+8` · Raw JSON：[index](data/index.json) / [xiaozhi](data/xiaozhi.json) / [realtime](data/realtime.json)</sub>
+<sub>🟢/🔴 表示较上版显著变化（延迟 ≥10% 且超阈值，可用率 ≥1pp，其余比率 ≥5pp） · 环境：`production` · 共 `5` 个发布版本 · 更新于 `2026-12-09 17:17:41 UTC+8` · Raw JSON：[index](data/index.json) / [xiaozhi](data/xiaozhi.json) / [realtime](data/realtime.json)</sub>
