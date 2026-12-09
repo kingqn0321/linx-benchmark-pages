@@ -1,6 +1,6 @@
 {
   "schema_version": "benchmark-pages-v1",
-  "generated_at": "2026-12-08T17:01:24Z",
+  "generated_at": "2026-12-09T02:51:04Z",
   "environment": "production",
   "benchmark_base_url": "https://e-bench.qiniu.io",
   "protocols": [
@@ -2888,7 +2888,7 @@
       },
       "xiaozhi": {
         "batch_id": "787ab64e-f3be-56e9-a57c-e4e1236c948d",
-        "status": "partial",
+        "status": "succeeded",
         "definition_id": "linxd-release-xiaozhi",
         "definition_version": 1,
         "measurement_version": "measurement-v2",
@@ -2898,27 +2898,27 @@
         "metrics": {
           "linxd_ws": {
             "connect_ms": {
-              "val": 119,
+              "val": 120,
               "n": 3,
               "status": "ok"
             },
             "text_audio_ms": {
-              "val": 780,
+              "val": 769,
               "n": 3,
               "status": "ok"
             },
             "e2e_ms": {
-              "val": 1391,
+              "val": 1514,
               "n": 3,
               "status": "ok"
             },
             "ttfa_ms": {
-              "val": 765,
+              "val": 909,
               "n": 3,
               "status": "ok"
             },
             "barge_confirm_ms": {
-              "val": 456,
+              "val": 460,
               "n": 3,
               "status": "ok"
             },
@@ -2960,27 +2960,27 @@
           },
           "xzme_mqtt": {
             "connect_ms": {
-              "val": 284,
+              "val": 326,
               "n": 3,
               "status": "ok"
             },
             "text_audio_ms": {
-              "val": 446,
+              "val": 585,
               "n": 3,
               "status": "ok"
             },
             "e2e_ms": {
-              "val": 1022,
+              "val": 1161,
               "n": 3,
               "status": "ok"
             },
             "ttfa_ms": {
-              "val": 291,
+              "val": 587,
               "n": 3,
               "status": "ok"
             },
             "barge_confirm_ms": {
-              "val": 459,
+              "val": 526,
               "n": 3,
               "status": "ok"
             },
@@ -2995,7 +2995,7 @@
               "status": "ok"
             },
             "bc_false_stop": {
-              "val": 66.7,
+              "val": 100,
               "n": 3,
               "status": "ok"
             },
@@ -3016,33 +3016,33 @@
             },
             "bg_noise_fr": {
               "val": 0,
-              "n": 5,
+              "n": 6,
               "status": "ok"
             }
           },
           "xzme_ws": {
             "connect_ms": {
-              "val": 214,
+              "val": 215,
               "n": 3,
               "status": "ok"
             },
             "text_audio_ms": {
-              "val": 656,
+              "val": 961,
               "n": 3,
               "status": "ok"
             },
             "e2e_ms": {
-              "val": 899,
+              "val": 939,
               "n": 3,
               "status": "ok"
             },
             "ttfa_ms": {
-              "val": 327,
+              "val": 370,
               "n": 3,
               "status": "ok"
             },
             "barge_confirm_ms": {
-              "val": 522,
+              "val": 535,
               "n": 3,
               "status": "ok"
             },
@@ -3067,8 +3067,8 @@
               "status": "ok"
             },
             "bg_speech_fr": {
-              "val": 60,
-              "n": 5,
+              "val": 50,
+              "n": 6,
               "status": "ok"
             },
             "bg_noise_fi": {
@@ -3086,9 +3086,9 @@
         "conclusions": [
           {
             "part": "vendor",
-            "kind": "lead",
+            "kind": "similar",
             "scene": "all",
-            "text": "灵矽 WS 比小智官方 WS 总体可用率更高（约 3 个百分点）。"
+            "text": "灵矽 WS 和小智官方 WS 总体可用率均为 100%。"
           },
           {
             "part": "vendor",
@@ -3100,13 +3100,13 @@
             "part": "vendor",
             "kind": "lead",
             "scene": "text",
-            "text": "小智官方 WS 比灵矽 WS 文本回复延迟更低（约 0.1 秒），小智官方 MQTT 比 WS 文本回复延迟更低（约 0.2 秒）。"
+            "text": "灵矽 WS 比小智官方 WS 文本回复延迟更低（约 0.2 秒），小智官方 MQTT 比 WS 文本回复延迟更低（约 0.4 秒）。"
           },
           {
             "part": "vendor",
             "kind": "lead",
             "scene": "shift",
-            "text": "小智官方 WS 比灵矽 WS 接话更快（约 0.5 秒），小智官方 WS 比 MQTT 接话更快（约 0.1 秒）。"
+            "text": "小智官方 WS 比灵矽 WS 接话更快（约 0.6 秒），小智官方 WS 比 MQTT 接话更快（约 0.2 秒）。"
           },
           {
             "part": "vendor",
@@ -3140,27 +3140,27 @@
         "metrics": {
           "linxd_rtc": {
             "connect_ms": {
-              "val": 341,
+              "val": 340,
               "n": 3,
               "status": "ok"
             },
             "ttft_ms": {
-              "val": 227,
+              "val": 332,
               "n": 3,
               "status": "ok"
             },
             "e2e_ms": {
-              "val": 1870,
+              "val": 2125,
               "n": 3,
               "status": "ok"
             },
             "ttfa_ms": {
-              "val": 1034,
+              "val": 1287,
               "n": 3,
               "status": "ok"
             },
             "barge_confirm_ms": {
-              "val": 170,
+              "val": 165,
               "n": 3,
               "status": "ok"
             },
@@ -3202,22 +3202,22 @@
           },
           "linxd_ws": {
             "connect_ms": {
-              "val": 124,
+              "val": 144,
               "n": 3,
               "status": "ok"
             },
             "ttft_ms": {
-              "val": 298,
+              "val": 232,
               "n": 3,
               "status": "ok"
             },
             "e2e_ms": {
-              "val": 1500,
+              "val": 1521,
               "n": 3,
               "status": "ok"
             },
             "ttfa_ms": {
-              "val": 791,
+              "val": 816,
               "n": 3,
               "status": "ok"
             },
@@ -3264,27 +3264,27 @@
           },
           "qwen_rtc": {
             "connect_ms": {
-              "val": 325,
+              "val": 319,
               "n": 3,
               "status": "ok"
             },
             "ttft_ms": {
-              "val": 227,
+              "val": 230,
               "n": 3,
               "status": "ok"
             },
             "e2e_ms": {
-              "val": 1312,
+              "val": 1311,
               "n": 3,
               "status": "ok"
             },
             "ttfa_ms": {
-              "val": 459,
+              "val": 465,
               "n": 3,
               "status": "ok"
             },
             "barge_confirm_ms": {
-              "val": 739,
+              "val": 727,
               "n": 3,
               "status": "ok"
             },
@@ -3326,27 +3326,27 @@
           },
           "qwen_ws": {
             "connect_ms": {
-              "val": 60,
+              "val": 56,
               "n": 3,
               "status": "ok"
             },
             "ttft_ms": {
-              "val": 223,
+              "val": 209,
               "n": 3,
               "status": "ok"
             },
             "e2e_ms": {
-              "val": 886,
+              "val": 908,
               "n": 3,
               "status": "ok"
             },
             "ttfa_ms": {
-              "val": 358,
+              "val": 376,
               "n": 3,
               "status": "ok"
             },
             "barge_confirm_ms": {
-              "val": 253,
+              "val": 261,
               "n": 3,
               "status": "ok"
             },
@@ -3388,8 +3388,8 @@
           },
           "doubao_ws": {
             "connect_ms": {
-              "val": 149,
-              "n": 3,
+              "val": 164,
+              "n": 2,
               "status": "ok"
             },
             "ttft_ms": {
@@ -3399,22 +3399,22 @@
               "reason": "能力不支持"
             },
             "e2e_ms": {
-              "val": 1146,
-              "n": 2,
-              "status": "ok"
-            },
-            "ttfa_ms": {
-              "val": 360,
-              "n": 2,
-              "status": "ok"
-            },
-            "barge_confirm_ms": {
-              "val": 1040,
+              "val": 1352,
               "n": 3,
               "status": "ok"
             },
+            "ttfa_ms": {
+              "val": 561,
+              "n": 3,
+              "status": "ok"
+            },
+            "barge_confirm_ms": {
+              "val": 1008,
+              "n": 2,
+              "status": "ok"
+            },
             "barge_success": {
-              "val": 100,
+              "val": 66.7,
               "n": 3,
               "status": "ok"
             },
@@ -3465,21 +3465,21 @@
           },
           {
             "part": "vendor",
-            "kind": "similar",
+            "kind": "lead",
             "scene": "text",
-            "text": "灵矽和千问文本回复延迟无显著差异。"
+            "text": "千问 RTC 比灵矽 RTC 文本回复延迟更低（约 0.1 秒），灵矽 WS 和千问 WS 文本回复延迟无显著差异，灵矽 WS 比 RTC 文本回复延迟更低（约 0.1 秒）。"
           },
           {
             "part": "vendor",
             "kind": "lead",
             "scene": "shift",
-            "text": "千问 RTC 比灵矽 RTC 接话更快（约 0.6 秒），千问 WS 比豆包 WS 接话更快（约 0.3 秒），灵矽 WS 比 RTC 接话更快（约 0.4 秒），千问 WS 比 RTC 接话更快（约 0.4 秒）。"
+            "text": "千问 RTC 比灵矽 RTC 接话更快（约 0.8 秒），千问 WS 比豆包 WS 接话更快（约 0.4 秒），灵矽 WS 比 RTC 接话更快（约 0.6 秒），千问 WS 比 RTC 接话更快（约 0.4 秒）。"
           },
           {
             "part": "vendor",
             "kind": "lead",
             "scene": "barge",
-            "text": "灵矽比千问打断延迟更低（RTC 约 0.6 秒，WS 约 0.2 秒），千问 WS 比 RTC 打断延迟更低（约 0.5 秒）。"
+            "text": "灵矽比千问打断延迟更低（RTC 约 0.6 秒，WS 约 0.2 秒），千问 WS 比 RTC 打断延迟更低（约 0.5 秒）；灵矽 WS 比豆包 WS 打断成功率更高（约 33 个百分点）。"
           },
           {
             "part": "vendor",

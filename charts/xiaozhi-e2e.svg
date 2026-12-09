@@ -27,27 +27,27 @@
   <text x="673.0" y="272" text-anchor="middle" fill="#64748B" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">12-02</text>
   <text x="876.0" y="258" text-anchor="middle" fill="#10233F" font-size="11" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">v0.12.2</text>
   <text x="876.0" y="272" text-anchor="middle" fill="#64748B" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">12-03</text>
-  <polyline fill="none" stroke="#0E7490" stroke-width="2" stroke-dasharray="6 4" points="64.0,212.6 267.0,137.2 470.0,184.9 673.0,209.8 876.0,209.3"/>
+  <polyline fill="none" stroke="#0E7490" stroke-width="2" stroke-dasharray="6 4" points="64.0,212.6 267.0,137.2 470.0,184.9 673.0,209.8 876.0,202.6"/>
   <circle cx="64.0" cy="212.6" r="3.5" fill="#FFFFFF" stroke="#0E7490" stroke-width="2"/>
   <circle cx="267.0" cy="137.2" r="3.5" fill="#FFFFFF" stroke="#0E7490" stroke-width="2"/>
   <circle cx="470.0" cy="184.9" r="3.5" fill="#FFFFFF" stroke="#0E7490" stroke-width="2"/>
   <circle cx="673.0" cy="209.8" r="3.5" fill="#FFFFFF" stroke="#0E7490" stroke-width="2"/>
-  <circle cx="876.0" cy="209.3" r="3.5" fill="#FFFFFF" stroke="#0E7490" stroke-width="2"/>
-  <polyline fill="none" stroke="#075B46" stroke-width="2" stroke-dasharray="6 4" points="64.0,216.2 267.0,190.0 470.0,190.3 673.0,151.0 876.0,188.8"/>
+  <circle cx="876.0" cy="202.6" r="3.5" fill="#FFFFFF" stroke="#0E7490" stroke-width="2"/>
+  <polyline fill="none" stroke="#075B46" stroke-width="2" stroke-dasharray="6 4" points="64.0,216.2 267.0,190.0 470.0,190.3 673.0,151.0 876.0,165.8"/>
   <circle cx="64.0" cy="216.2" r="3.5" fill="#FFFFFF" stroke="#075B46" stroke-width="2"/>
   <circle cx="267.0" cy="190.0" r="3.5" fill="#FFFFFF" stroke="#075B46" stroke-width="2"/>
   <circle cx="470.0" cy="190.3" r="3.5" fill="#FFFFFF" stroke="#075B46" stroke-width="2"/>
   <circle cx="673.0" cy="151.0" r="3.5" fill="#FFFFFF" stroke="#075B46" stroke-width="2"/>
-  <circle cx="876.0" cy="188.8" r="3.5" fill="#FFFFFF" stroke="#075B46" stroke-width="2"/>
-  <polyline fill="none" stroke="#2457D6" stroke-width="2.5" points="64.0,143.4 267.0,151.3 470.0,140.9 673.0,113.0 876.0,127.6"/>
+  <circle cx="876.0" cy="165.8" r="3.5" fill="#FFFFFF" stroke="#075B46" stroke-width="2"/>
+  <polyline fill="none" stroke="#2457D6" stroke-width="2.5" points="64.0,143.4 267.0,151.3 470.0,140.9 673.0,113.0 876.0,107.2"/>
   <circle cx="64.0" cy="143.4" r="4.5" fill="#FFFFFF" stroke="#2457D6" stroke-width="2.5"/>
   <circle cx="267.0" cy="151.3" r="4.5" fill="#FFFFFF" stroke="#2457D6" stroke-width="2.5"/>
   <circle cx="470.0" cy="140.9" r="4.5" fill="#FFFFFF" stroke="#2457D6" stroke-width="2.5"/>
   <circle cx="673.0" cy="113.0" r="4.5" fill="#FFFFFF" stroke="#2457D6" stroke-width="2.5"/>
-  <circle cx="876.0" cy="127.6" r="4.5" fill="#FFFFFF" stroke="#2457D6" stroke-width="2.5"/>
+  <circle cx="876.0" cy="107.2" r="4.5" fill="#FFFFFF" stroke="#2457D6" stroke-width="2.5"/>
   <text x="64.0" y="133.4" text-anchor="middle" fill="#2457D6" font-size="11" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">1296</text>
   <text x="267.0" y="141.3" text-anchor="middle" fill="#2457D6" font-size="11" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">1248</text>
   <text x="470.0" y="130.9" text-anchor="middle" fill="#2457D6" font-size="11" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">1311</text>
   <text x="673.0" y="103.0" text-anchor="middle" fill="#2457D6" font-size="11" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">1479</text>
-  <text x="876.0" y="117.6" text-anchor="middle" fill="#2457D6" font-size="11" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">1391</text>
+  <text x="876.0" y="97.2" text-anchor="middle" fill="#2457D6" font-size="11" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">1514</text>
 </svg>

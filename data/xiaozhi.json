@@ -1,6 +1,6 @@
 {
   "schema_version": "benchmark-pages-v1",
-  "generated_at": "2026-12-08T17:01:24Z",
+  "generated_at": "2026-12-09T02:51:04Z",
   "environment": "production",
   "protocol": "xiaozhi",
   "metric_defs": [
@@ -1151,7 +1151,7 @@
       "boundary_note": "",
       "batch": {
         "batch_id": "787ab64e-f3be-56e9-a57c-e4e1236c948d",
-        "status": "partial",
+        "status": "succeeded",
         "definition_id": "linxd-release-xiaozhi",
         "definition_version": 1,
         "measurement_version": "measurement-v2",
@@ -1161,27 +1161,27 @@
         "metrics": {
           "linxd_ws": {
             "connect_ms": {
-              "val": 119,
+              "val": 120,
               "n": 3,
               "status": "ok"
             },
             "text_audio_ms": {
-              "val": 780,
+              "val": 769,
               "n": 3,
               "status": "ok"
             },
             "e2e_ms": {
-              "val": 1391,
+              "val": 1514,
               "n": 3,
               "status": "ok"
             },
             "ttfa_ms": {
-              "val": 765,
+              "val": 909,
               "n": 3,
               "status": "ok"
             },
             "barge_confirm_ms": {
-              "val": 456,
+              "val": 460,
               "n": 3,
               "status": "ok"
             },
@@ -1223,27 +1223,27 @@
           },
           "xzme_mqtt": {
             "connect_ms": {
-              "val": 284,
+              "val": 326,
               "n": 3,
               "status": "ok"
             },
             "text_audio_ms": {
-              "val": 446,
+              "val": 585,
               "n": 3,
               "status": "ok"
             },
             "e2e_ms": {
-              "val": 1022,
+              "val": 1161,
               "n": 3,
               "status": "ok"
             },
             "ttfa_ms": {
-              "val": 291,
+              "val": 587,
               "n": 3,
               "status": "ok"
             },
             "barge_confirm_ms": {
-              "val": 459,
+              "val": 526,
               "n": 3,
               "status": "ok"
             },
@@ -1258,7 +1258,7 @@
               "status": "ok"
             },
             "bc_false_stop": {
-              "val": 66.7,
+              "val": 100,
               "n": 3,
               "status": "ok"
             },
@@ -1279,33 +1279,33 @@
             },
             "bg_noise_fr": {
               "val": 0,
-              "n": 5,
+              "n": 6,
               "status": "ok"
             }
           },
           "xzme_ws": {
             "connect_ms": {
-              "val": 214,
+              "val": 215,
               "n": 3,
               "status": "ok"
             },
             "text_audio_ms": {
-              "val": 656,
+              "val": 961,
               "n": 3,
               "status": "ok"
             },
             "e2e_ms": {
-              "val": 899,
+              "val": 939,
               "n": 3,
               "status": "ok"
             },
             "ttfa_ms": {
-              "val": 327,
+              "val": 370,
               "n": 3,
               "status": "ok"
             },
             "barge_confirm_ms": {
-              "val": 522,
+              "val": 535,
               "n": 3,
               "status": "ok"
             },
@@ -1330,8 +1330,8 @@
               "status": "ok"
             },
             "bg_speech_fr": {
-              "val": 60,
-              "n": 5,
+              "val": 50,
+              "n": 6,
               "status": "ok"
             },
             "bg_noise_fi": {
@@ -1349,9 +1349,9 @@
         "conclusions": [
           {
             "part": "vendor",
-            "kind": "lead",
+            "kind": "similar",
             "scene": "all",
-            "text": "灵矽 WS 比小智官方 WS 总体可用率更高（约 3 个百分点）。"
+            "text": "灵矽 WS 和小智官方 WS 总体可用率均为 100%。"
           },
           {
             "part": "vendor",
@@ -1363,13 +1363,13 @@
             "part": "vendor",
             "kind": "lead",
             "scene": "text",
-            "text": "小智官方 WS 比灵矽 WS 文本回复延迟更低（约 0.1 秒），小智官方 MQTT 比 WS 文本回复延迟更低（约 0.2 秒）。"
+            "text": "灵矽 WS 比小智官方 WS 文本回复延迟更低（约 0.2 秒），小智官方 MQTT 比 WS 文本回复延迟更低（约 0.4 秒）。"
           },
           {
             "part": "vendor",
             "kind": "lead",
             "scene": "shift",
-            "text": "小智官方 WS 比灵矽 WS 接话更快（约 0.5 秒），小智官方 WS 比 MQTT 接话更快（约 0.1 秒）。"
+            "text": "小智官方 WS 比灵矽 WS 接话更快（约 0.6 秒），小智官方 WS 比 MQTT 接话更快（约 0.2 秒）。"
           },
           {
             "part": "vendor",
