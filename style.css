@@ -555,6 +555,18 @@ code {
 
 .col-competitor { border-left: 2px solid var(--line-strong) !important; }
 thead th.col-competitor, td.col-competitor-neutral { background: #F7FAFE; }
+.comparison-table thead th.col-dim {
+  background: #F7F9FD;
+  opacity: 0.55;
+}
+.comparison-table td.col-dim {
+  background: var(--surface);
+  opacity: 0.45;
+}
+.comparison-table td.col-dim:hover {
+  opacity: 0.8;
+  filter: none;
+}
 
 .data-cell {
   cursor: pointer;
@@ -565,10 +577,11 @@ thead th.col-competitor, td.col-competitor-neutral { background: #F7FAFE; }
 .cell-tone-good { background: var(--heat-good); }
 .cell-tone-bad { background: var(--heat-bad); }
 .cell-tone-warn { background: var(--heat-warn); }
+.cell-tone-na { background: var(--neutral-soft); }
 .cell-tone-muted { background: var(--neutral-soft); color: var(--muted); }
 .cell-tone-good .cell-sub,
 .cell-tone-warn .cell-sub,
-.cell-tone-bad .cell-sub { color: var(--text); }
+.cell-tone-bad .cell-sub { color: var(--text); font-weight: 500; }
 
 .cell-val {
   font-family: var(--font-mono);
@@ -595,15 +608,6 @@ thead th.col-competitor, td.col-competitor-neutral { background: #F7FAFE; }
 .delta-good { color: var(--green); font-weight: 600; }
 .delta-bad { color: var(--red); font-weight: 600; }
 .delta-flat { color: var(--muted); }
-.cell-tone-good .delta-good,
-.cell-tone-good .delta-bad,
-.cell-tone-good .delta-flat,
-.cell-tone-warn .delta-good,
-.cell-tone-warn .delta-bad,
-.cell-tone-warn .delta-flat,
-.cell-tone-bad .delta-good,
-.cell-tone-bad .delta-bad,
-.cell-tone-bad .delta-flat { color: var(--ink); font-weight: 500; }
 
 .pill {
   display: inline-flex;

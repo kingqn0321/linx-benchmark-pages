@@ -99,6 +99,23 @@
     return (roundedPct % 1 === 0 ? roundedPct.toFixed(0) : roundedPct.toFixed(1)) + '%';
   }
 
+  var ERROR_RATE_BAD_PCT = 30;
+  var SUCCESS_RATE_BAD_PCT = 80;
+  var FULL_RATE_PCT = 100;
+  var AB_RATE_SEVERE_DIFF_PP = 20;
+  var DEFAULT_MS_THRESH_ABS = 50;
+  var DEFAULT_MS_THRESH_REL = 0.1;
+  var DEFAULT_PCT_THRESH_ABS = 5;
+  var DEFAULT_PCT_THRESH_REL = 0;
+
+  function metricThresholds(mDef) {
+    var isMs = mDef.unit === 'ms';
+    return {
+      abs: typeof mDef.threshold_abs === 'number' ? mDef.threshold_abs : (isMs ? DEFAULT_MS_THRESH_ABS : DEFAULT_PCT_THRESH_ABS),
+      rel: typeof mDef.threshold_rel === 'number' ? mDef.threshold_rel : (isMs ? DEFAULT_MS_THRESH_REL : DEFAULT_PCT_THRESH_REL)
+    };
+  }
+
   function calcDelta(mDef, cellA, cellB) {
     if (!cellA || !cellB || cellA.val === null || cellA.val === undefined || cellB.val === null || cellB.val === undefined) {
       return { verdict: 'na', text: '—' };
@@ -108,11 +125,10 @@
     if (rounded === 0) return { verdict: 'flat', text: '' };
     var absDiff = Math.abs(rounded);
     var rel = cellA.val !== 0 ? Math.abs(diff) / Math.abs(cellA.val) : 0;
-    var threshAbs = typeof mDef.threshold_abs === 'number' ? mDef.threshold_abs : 5;
-    var threshRel = typeof mDef.threshold_rel === 'number' ? mDef.threshold_rel : 0;
+    var thresh = metricThresholds(mDef);
     var significant = mDef.unit === 'ms'
-      ? (absDiff >= threshAbs && rel >= threshRel)
-      : (absDiff >= threshAbs);
+      ? (absDiff >= thresh.abs && rel >= thresh.rel)
+      : (absDiff >= thresh.abs);
     var sign = rounded > 0 ? '+' : '';
     var text = mDef.unit === 'ms'
       ? sign + rounded + 'ms' + (cellA.val !== 0 ? ' (' + (diff > 0 ? '+' : '') + ((diff / cellA.val) * 100).toFixed(1) + '%)' : '')
@@ -122,57 +138,81 @@
     return { verdict: improved ? 'good' : 'bad', text: text };
   }
 
-  var ERROR_RATE_BAD_PCT = 50;
-  var SUCCESS_RATE_BAD_PCT = 50;
-  var FULL_RATE_PCT = 100;
+  function rateToneLevel(val, dir) {
+    if (dir === 'higher') {
+      if (val < SUCCESS_RATE_BAD_PCT) return 'bad';
+      return val >= FULL_RATE_PCT ? 'good' : 'warn';
+    }
+    if (val >= ERROR_RATE_BAD_PCT) return 'bad';
+    return val === 0 ? 'good' : 'warn';
+  }
 
-  function computeRowBest(mDef, visible, proto, objId) {
+  // 延迟类基准有意取当前可见分页与同批竞品（页内局部基准），保证同屏并排比较无跨列倒挂。
+  function computeRowStats(mDef, visible, latest, proto, objId, competitors) {
     if (mDef.unit !== 'ms') return null;
     var validCount = 0;
     var minVal = Infinity;
     var maxVal = -Infinity;
-    visible.forEach(function (item) {
-      var cObj = item.release[proto].metrics && item.release[proto].metrics[objId]
-        ? item.release[proto].metrics[objId][mDef.id]
-        : null;
+    function pushCell(cObj) {
       if (!cObj || cObj.val === null || cObj.val === undefined) return;
       validCount++;
       if (cObj.val < minVal) minVal = cObj.val;
       if (cObj.val > maxVal) maxVal = cObj.val;
+    }
+    visible.forEach(function (item) {
+      var metrics = item.release[proto] && item.release[proto].metrics;
+      pushCell(metrics && metrics[objId] ? metrics[objId][mDef.id] : null);
     });
+    if (competitors && competitors.length && latest && latest[proto] && latest[proto].metrics) {
+      competitors.forEach(function (c) {
+        pushCell(latest[proto].metrics[c.id] ? latest[proto].metrics[c.id][mDef.id] : null);
+      });
+    }
     if (validCount === 0) return null;
-    return { min: minVal, hasSpread: validCount >= 2 && maxVal > minVal };
+    var span = maxVal - minVal;
+    var spanRel = minVal > 0 ? span / minVal : (span > 0 ? 1 : 0);
+    var thresh = metricThresholds(mDef);
+    var hasSigSpread = validCount >= 2 && span >= thresh.abs && spanRel >= thresh.rel;
+    return { min: minVal, hasSigSpread: hasSigSpread };
   }
 
-  function cellToneClass(mDef, cellObj, rowBest, deltaVerdict, isCompetitor) {
+  function cellToneClass(mDef, cellObj, rowStats) {
     if (!cellObj || cellObj.val === null || cellObj.val === undefined) {
-      return cellObj && cellObj.status === 'insufficient' ? 'cell-tone-warn' : 'cell-tone-muted';
+      return 'cell-tone-muted';
     }
     var v = cellObj.val;
     if (mDef.unit === 'ms') {
-      if (deltaVerdict === 'bad') return 'cell-tone-bad';
-      if (deltaVerdict === 'good') return 'cell-tone-good';
-      if (!rowBest) return '';
-      var ref = rowBest.min;
+      if (!rowStats || !rowStats.hasSigSpread) return '';
+      var ref = rowStats.min;
       var diff = v - ref;
       var absDiff = Math.abs(diff);
-      var rel = ref > 0 ? absDiff / ref : 0;
-      var threshAbs = typeof mDef.threshold_abs === 'number' ? mDef.threshold_abs : 50;
-      var threshRel = typeof mDef.threshold_rel === 'number' ? mDef.threshold_rel : 0.1;
-      if (!isCompetitor && rowBest.hasSpread && v === ref) return 'cell-tone-good';
-      if (isCompetitor && diff < 0 && absDiff >= threshAbs && rel >= threshRel) return 'cell-tone-good';
+      var rel = ref > 0 ? absDiff / ref : (absDiff > 0 ? 1 : 0);
+      var thresh = metricThresholds(mDef);
+      if (v === ref) return 'cell-tone-good';
       if (diff > 0) {
-        if (absDiff >= threshAbs * 2 && rel > threshRel * 2) return 'cell-tone-bad';
-        if (absDiff >= threshAbs && rel >= threshRel) return 'cell-tone-warn';
+        if (absDiff >= thresh.abs * 2 && rel >= thresh.rel * 2) return 'cell-tone-bad';
+        if (absDiff >= thresh.abs && rel >= thresh.rel) return 'cell-tone-warn';
       }
       return '';
     }
-    if (mDef.dir === 'higher') {
-      if (v <= SUCCESS_RATE_BAD_PCT) return 'cell-tone-bad';
-      return v >= FULL_RATE_PCT ? 'cell-tone-good' : 'cell-tone-warn';
+    return 'cell-tone-' + rateToneLevel(v, mDef.dir);
+  }
+
+  function abToneClass(mDef, cellA, cellB, delta) {
+    if (!cellB || cellB.val === null || cellB.val === undefined) {
+      return 'cell-tone-muted';
     }
-    if (v >= ERROR_RATE_BAD_PCT) return 'cell-tone-bad';
-    return v === 0 ? 'cell-tone-good' : 'cell-tone-warn';
+    if (!delta || delta.verdict === 'flat') return '';
+    if (delta.verdict === 'na') return 'cell-tone-na';
+    if (delta.verdict === 'good') return 'cell-tone-good';
+    var diff = cellB.val - cellA.val;
+    var absDiff = Math.abs(mDef.unit === 'ms' ? Math.round(diff) : Math.round(diff * 10) / 10);
+    if (mDef.unit === 'ms') {
+      var rel = cellA.val !== 0 ? Math.abs(diff) / Math.abs(cellA.val) : 0;
+      var thresh = metricThresholds(mDef);
+      return (absDiff >= thresh.abs * 2 && rel >= thresh.rel * 2) ? 'cell-tone-bad' : 'cell-tone-warn';
+    }
+    return absDiff >= AB_RATE_SEVERE_DIFF_PP ? 'cell-tone-bad' : 'cell-tone-warn';
   }
 
   function showToast(msg) {
@@ -200,12 +240,7 @@
       if (!state.primaryObj[proto] && allObjs.length > 0) {
         state.primaryObj[proto] = allObjs[0].id;
       }
-      var list = getProtocolReleases(proto);
-      if (list.length >= 2) {
-        state.ab[proto] = [list.length - 2, list.length - 1];
-      } else {
-        state.ab[proto] = [null, null];
-      }
+      state.ab[proto] = [null, null];
     });
 
     try {
@@ -545,6 +580,10 @@
     }
     var latest = releases[releases.length - 1];
     var showComp = state.showCompetitors && meta.competitors.length > 0;
+    var hasAB = idxA !== null && idxB !== null;
+    var abFocus = hasAB &&
+      visible.some(function (item) { return item.origIdx === idxA; }) &&
+      visible.some(function (item) { return item.origIdx === idxB; });
     var html = '<div class="matrix-wrap"><table class="comparison-table"><thead><tr>' +
       '<th class="matrix-scene-cell">场景</th>' +
       '<th class="matrix-metric-cell">指标</th>';
@@ -554,6 +593,7 @@
       var cls = [];
       if (idx === idxA) cls.push('selected-a');
       if (idx === idxB) cls.push('selected-b');
+      if (abFocus && idx !== idxA && idx !== idxB) cls.push('col-dim');
       var abMark = idx === idxA ? '<span class="ab-tag ab-tag-a">A</span>' : (idx === idxB ? '<span class="ab-tag ab-tag-b">B</span>' : '');
       var issueHref = safeHref(r.issue_url);
       var reportHref = safeHref(r[proto].report_url);
@@ -572,7 +612,10 @@
 
     if (showComp) {
       meta.competitors.forEach(function (c, cIdx) {
-        html += '<th class="' + (cIdx === 0 ? 'col-competitor' : '') + '" style="background:#F7FAFE">' +
+        var compHdrCls = [];
+        if (cIdx === 0) compHdrCls.push('col-competitor');
+        if (abFocus) compHdrCls.push('col-dim');
+        html += '<th class="' + compHdrCls.join(' ') + '"' + (abFocus ? '' : ' style="background:#F7FAFE"') + '>' +
           '<div class="col-ver" style="font-family:var(--font-sans);font-size:12px">' + esc(compactObjName(c.name)) + '</div>' +
           '<div class="col-date">' + esc(latest.version) + ' 同批</div>' +
         '</th>';
@@ -603,52 +646,62 @@
 
       html += '<tr class="' + rowClasses.join(' ') + '">' + sceneCellHtml + metricCellHtml;
 
-      var rowBest = computeRowBest(m, visible, proto, objId);
+      var rowStats = abFocus ? null : computeRowStats(m, visible, latest, proto, objId, showComp ? meta.competitors : []);
 
       visible.forEach(function (item) {
         var r = item.release, idx = item.origIdx;
         var cObj = r[proto].metrics && r[proto].metrics[objId] ? r[proto].metrics[objId][m.id] : null;
-        var deltaVerdict = null;
-        var subHtml = '';
-        if (idxA !== null && idxB !== null && idx === idxB) {
-          var prevCell = releases[idxA][proto].metrics && releases[idxA][proto].metrics[objId] ? releases[idxA][proto].metrics[objId][m.id] : null;
-          var d = calcDelta(m, prevCell, cObj);
-          deltaVerdict = d.verdict;
-          var dCls = d.verdict === 'good' ? 'delta-good' : (d.verdict === 'bad' ? 'delta-bad' : 'delta-flat');
-          subHtml = d.text ? '<span class="' + dCls + '">' + esc(d.text) + '</span>' : '';
+        var subText = '';
+        var tone = '';
+        if (abFocus) {
+          if (idx === idxA) {
+            if (!cObj || cObj.val === null || cObj.val === undefined) {
+              tone = 'cell-tone-muted';
+            }
+          } else if (idx === idxB) {
+            var prevCell = releases[idxA][proto].metrics && releases[idxA][proto].metrics[objId] ? releases[idxA][proto].metrics[objId][m.id] : null;
+            var d = calcDelta(m, prevCell, cObj);
+            tone = abToneClass(m, prevCell, cObj, d);
+            subText = (cObj && cObj.val !== null && cObj.val !== undefined && d.text) ? d.text : '';
+          }
+        } else {
+          tone = cellToneClass(m, cObj, rowStats);
         }
         var cls = ['data-cell'];
-        var tone = cellToneClass(m, cObj, rowBest, deltaVerdict);
-        if (tone) cls.push(tone);
+        if (abFocus && idx !== idxA && idx !== idxB) {
+          cls.push('col-dim');
+        } else if (tone) {
+          cls.push(tone);
+        }
         if (idx === idxA) cls.push('selected-a');
         if (idx === idxB) cls.push('selected-b');
         html += '<td class="' + cls.join(' ') + '" data-cell="' + esc(proto + ':' + idx + ':' + objId + ':' + m.id) + '">' +
           '<div class="cell-val">' + esc(formatVal(cObj, m.unit)) + '</div>' +
-          (subHtml ? '<div class="cell-sub">' + subHtml + '</div>' : '') +
+          (subText ? '<div class="cell-sub">' + esc(subText) + '</div>' : '') +
         '</td>';
       });
 
       if (showComp) {
         var linxdLatest = latest[proto].metrics && latest[proto].metrics[objId] ? latest[proto].metrics[objId][m.id] : null;
-        var compRef = linxdLatest && linxdLatest.val !== null && linxdLatest.val !== undefined
-          ? { min: linxdLatest.val, hasSpread: true }
-          : rowBest;
         meta.competitors.forEach(function (c, cIdx) {
           var compObj = latest[proto].metrics && latest[proto].metrics[c.id] ? latest[proto].metrics[c.id][m.id] : null;
-          var compTone = cellToneClass(m, compObj, compRef, null, true);
           var cls = ['data-cell'];
-          if (compTone) cls.push(compTone);
-          else cls.push('col-competitor-neutral');
-          if (cIdx === 0) cls.push('col-competitor');
-          var gapHtml = '';
-          if (linxdLatest && linxdLatest.val !== null && linxdLatest.val !== undefined && compObj && compObj.val !== null && compObj.val !== undefined) {
-            var gap = calcDelta(m, linxdLatest, compObj);
-            var gCls = gap.verdict === 'good' ? 'delta-good' : (gap.verdict === 'bad' ? 'delta-bad' : 'delta-flat');
-            gapHtml = gap.text ? '<span class="' + gCls + '">' + esc(gap.text) + ' vs 灵矽</span>' : '';
+          var gapText = '';
+          if (abFocus) {
+            cls.push('col-dim');
+          } else {
+            var compTone = cellToneClass(m, compObj, rowStats);
+            if (compTone) cls.push(compTone);
+            else cls.push('col-competitor-neutral');
+            if (linxdLatest && linxdLatest.val !== null && linxdLatest.val !== undefined && compObj && compObj.val !== null && compObj.val !== undefined) {
+              var gap = calcDelta(m, linxdLatest, compObj);
+              gapText = gap.text ? gap.text + ' vs 灵矽' : '';
+            }
           }
+          if (cIdx === 0) cls.push('col-competitor');
           html += '<td class="' + cls.join(' ') + '" data-cell="' + esc(proto + ':' + (releases.length - 1) + ':' + c.id + ':' + m.id) + '">' +
             '<div class="cell-val">' + esc(formatVal(compObj, m.unit)) + '</div>' +
-            (gapHtml ? '<div class="cell-sub">' + gapHtml + '</div>' : '') +
+            (gapText ? '<div class="cell-sub">' + esc(gapText) + '</div>' : '') +
           '</td>';
         });
       }
@@ -796,12 +849,7 @@
 
   function rateDialogTone(val, dir) {
     if (typeof val !== 'number') return '';
-    if (dir === 'higher') {
-      if (val <= SUCCESS_RATE_BAD_PCT) return 'dlg-bad';
-      return val >= FULL_RATE_PCT ? 'dlg-good' : 'dlg-warn';
-    }
-    if (val >= ERROR_RATE_BAD_PCT) return 'dlg-bad';
-    return val === 0 ? 'dlg-good' : 'dlg-warn';
+    return 'dlg-' + rateToneLevel(val, dir);
   }
 
   function buildDetailExtras(metricId, objMetrics, cObj) {
